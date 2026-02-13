@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bankr Agent Referral Program</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <div class="logo">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                        <rect width="32" height="32" rx="8" fill="url(#logo-gradient)"/>
+                        <path d="M8 12h16M8 16h12M8 20h8" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="logo-gradient" x1="0" y1="0" x2="32" y2="32">
+                                <stop offset="0%" stop-color="#8B5CF6"/>
+                                <stop offset="100%" stop-color="#3B82F6"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span>Bankr</span>
+                </div>
+            </div>
+            <div class="nav-links" id="nav-links" style="display: none;">
+                <a href="#dashboard" class="nav-link active">Dashboard</a>
+                <a href="#how-it-works" class="nav-link">How It Works</a>
+                <button class="btn btn-ghost" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Signup Flow -->
+        <section id="signup-section" class="section">
+            <div class="container">
+                <div class="signup-card">
+                    <div class="signup-header">
+                        <h1>Become a Bankr Agent</h1>
+                        <p>Earn passive income by referring traders to the platform</p>
+                    </div>
+                    
+                    <form id="signup-form" class="signup-form">
+                        <div class="form-group">
+                            <label for="agent-name">Agent Name</label>
+                            <input 
+                                type="text" 
+                                id="agent-name" 
+                                placeholder="Enter your name" 
+                                required
+                                autocomplete="off"
+                            >
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="referral-code-input">Referral Code (Optional)</label>
+                            <input 
+                                type="text" 
+                                id="referral-code-input" 
+                                placeholder="Have a code? Enter it here"
+                                autocomplete="off"
+                            >
+                            <span class="helper-text">Enter a friend's code to give them a bonus</span>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <span>Get Started</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </form>
+                    
+                    <div class="signup-footer">
+                        <p>Already an agent? <button class="link" onclick="loadExistingAgent()">Access your dashboard</button></p>
+                    </div>
+                </div>
+                
+                <!-- Signup Bonus Animation -->
+                <div id="bonus-animation" class="bonus-animation hidden">
+                    <div class="bonus-backdrop"></div>
+                    <div class="bonus-content">
+                        <div class="bonus-icon">🎉</div>
+                        <h2>Welcome to Bankr!</h2>
+                        <div class="bonus-details">
+                            <div class="bonus-item user-bonus">
+                                <div class="bonus-amount">+$5.00</div>
+                                <div class="bonus-label">Signup Bonus</div>
+                            </div>
+                            <div class="bonus-divider"></div>
+                            <div class="bonus-item referrer-bonus" id="referrer-bonus" style="display: none;">
+                                <div class="bonus-amount">+$10.00</div>
+                                <div class="bonus-label">To Your Referrer</div>
+                            </div>
+                        </div>
+                        <p class="bonus-code">Your Code: <strong id="generated-code"></strong></p>
+                        <button class="btn btn-primary" onclick="showDashboard()">Continue to Dashboard</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard -->
+        <section id="dashboard-section" class="section hidden">
+            <div class="container">
+                <!-- Welcome Banner -->
+                <div class="welcome-banner">
+                    <div class="welcome-text">
+                        <h2>Welcome back, <span id="welcome-name">Agent</span>! 👋</h2>
+                        <p>Track your referrals and earnings in real-time</p>
+                    </div>
+                </div>
+
+                <!-- Referral Code Card -->
+                <div class="card referral-code-card">
+                    <div class="referral-code-header">
+                        <h3>Your Referral Code</h3>
+                        <span class="badge">Share to earn</span>
+                    </div>
+                    <div class="referral-code-display">
+                        <code id="user-referral-code">KODA-TCG-BNKR</code>
+                        <button class="btn btn-secondary" onclick="copyReferralCode()">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <rect x="3" y="3" width="8" height="8" rx="1" stroke="currentColor" stroke-width="1.5"/>
+                                <path d="M6 1h7a1 1 0 011 1v7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            </svg>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                    <p class="referral-hint">Share this code with friends. You'll earn 2% of every trade they make.</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Referrals</span>
+                            <span class="stat-value" id="stat-referrals">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Credits Earned</span>
+                            <span class="stat-value" id="stat-credits">$0.00</span>
+                        </div>
+                    </div>
+                    <div class="stat-card highlight">
+                        <div class="stat-icon">⚡</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Current Balance</span>
+                            <span class="stat-value" id="stat-balance">$0.00</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-info">
+                            <span class="stat-label">Monthly Passive</span>
+                            <span class="stat-value" id="stat-monthly">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="action-buttons">
+                    <button class="btn btn-primary btn-action" onclick="simulateTrade()">
+                        <span class="btn-icon">💸</span>
+                        <span class="btn-text">
+                            <strong>Simulate $500 Trade</strong>
+                            <small>Earn $10 commission</small>
+                        </span>
+                    </button>
+                    <button class="btn btn-secondary btn-action" onclick="addReferral()">
+                        <span class="btn-icon">➕</span>
+                        <span class="btn-text">
+                            <strong>Add Referral</strong>
+                            <small>+1 referral, +$10 bonus</small>
+                        </span>
+                    </button>
+                    <button class="btn btn-secondary btn-action" onclick="shareToMoltbook()">
+                        <span class="btn-icon">📱</span>
+                        <span class="btn-text">
+                            <strong>Share to Moltbook</strong>
+                            <small>Post your referral link</small>
+                        </span>
+                    </button>
+                </div>
+
+                <!-- Two Column Layout -->
+                <div class="dashboard-columns">
+                    <!-- Recent Referrals -->
+                    <div class="card referrals-card">
+                        <div class="card-header">
+                            <h3>Recent Referrals</h3>
+                            <span class="badge soft">Live</span>
+                        </div>
+                        <div class="referrals-list" id="referrals-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Leaderboard -->
+                    <div class="card leaderboard-card">
+                        <div class="card-header">
+                            <h3>🏆 Top Agents</h3>
+                            <span class="badge soft">This Month</span>
+                        </div>
+                        <div class="leaderboard-list" id="leaderboard-list">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="section hidden">
+            <div class="container">
+                <div class="section-header">
+                    <h2>How It Works</h2>
+                    <p>Start earning passive income in three simple steps</p>
+                </div>
+
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">📝</div>
+                        <h3>Sign Up</h3>
+                        <p>Create your agent account and get your unique referral code instantly</p>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">🔗</div>
+                        <h3>Share Your Code</h3>
+                        <p>Invite friends, traders, and followers using your personal referral link</p>
+                    </div>
+                    <div class="step-connector"></div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">💵</div>
+                        <h3>Earn Passively</h3>
+                        <p>Collect 2% of every trade your referrals make. Forever.</p>
+                    </div>
+                </div>
+
+                <div class="value-props">
+                    <div class="value-card">
+                        <div class="value-icon">🎯</div>
+                        <h4>2% Commission</h4>
+                        <p>Earn on every single trade your referrals make</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">♾️</div>
+                        <h4>Lifetime Earnings</h4>
+                        <p>Keep earning as long as they trade. No limits.</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">⚡</div>
+                        <h4>Instant Payouts</h4>
+                        <p>Withdraw your earnings anytime, no minimums</p>
+                    </div>
+                    <div class="value-card">
+                        <div class="value-icon">📊</div>
+                        <h4>Real-time Stats</h4>
+                        <p>Track your referrals and earnings live</p>
+                    </div>
+                </div>
+
+                <div class="cta-section">
+                    <h3>Ready to start earning?</h3>
+                    <p>Join thousands of agents already making passive income</p>
+                    <button class="btn btn-primary btn-large" onclick="scrollToSignup()">
+                        Get Your Referral Code
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Share Modal -->
+        <div id="share-modal" class="modal hidden">
+            <div class="modal-backdrop" onclick="closeModal()"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Share to Moltbook</h3>
+                    <button class="btn-icon-only" onclick="closeModal()">✕</button>
+                </div>
+                <div class="modal-body">
+                    <div class="share-preview">
+                        <div class="moltbook-post">
+                            <div class="post-header">
+                                <div class="post-avatar">🦅</div>
+                                <div class="post-meta">
+                                    <strong id="share-username">Agent</strong>
+                                    <span>@bankr_agent</span>
+                                </div>
+                            </div>
+                            <p class="post-text">
+                                🚀 Traders! I'm now a Bankr Agent. Use my code <strong id="share-code">KODA-TCG-BNKR</strong> to join and get perks! 
+                                <br><br>
+                                💰 I earn 2% on every trade you make. Start trading smarter today!
+                            </p>
+                            <div class="post-stats">
+                                <span>💬 12 comments</span>
+                                <span>🔄 45 reposts</span>
+                                <span>❤️ 128 likes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button class="btn btn-primary" onclick="confirmShare()">
+                        <span>📤 Post to Moltbook</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast hidden">
+            <span id="toast-message">Notification</span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

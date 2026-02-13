@@ -1,5 +1,5 @@
 {
-  "last_check": "2026-02-12T22:00:03.262984",
+  "last_check": "2026-02-12T23:30:03.213561",
   "status": {
     "target": {
       "name": "Target",
@@ -10,10 +10,10 @@
     },
     "walmart": {
       "name": "Walmart",
-      "in_window": true,
-      "window_name": "evening",
-      "interval_seconds": 120,
-      "intensity": "HIGH \ud83d\udd25"
+      "in_window": false,
+      "window_name": "outside_window",
+      "interval_seconds": 900,
+      "intensity": "NORMAL \ud83d\udca4"
     },
     "pokemoncenter": {
       "name": "Pok\u00e9mon Center",
