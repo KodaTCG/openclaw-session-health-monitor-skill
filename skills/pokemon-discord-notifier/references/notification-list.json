@@ -1,0 +1,23 @@
+{
+  "version": "1.0",
+  "last_updated": "2026-02-11T09:00:00Z",
+  "webhook_url": "${DISCORD_WEBHOOK_URL}",
+  "description": "Opt-in notification preferences for Pokémon TCG alerts. Users and roles opt into @mentions for specific alert types.",
+  "users": [],
+  "roles": [],
+  "tracking": {
+    "discord_guild_id": null,
+    "discord_channel_id": null
+  },
+  "commands": {
+    "add_pings": ["add restock pings", "add queue pings", "add social pings", "add market pings", "add deal pings", "add pokemon alerts", "add me to pokemon alerts", "opt in pokemon alerts"],
+    "remove_pings": ["remove restock pings", "remove queue pings", "remove social pings", "remove market pings", "remove deal pings", "remove pokemon alerts", "remove me from pokemon alerts", "opt out pokemon alerts"],
+    "list_preferences": ["my alert preferences", "my pokemon preferences", "show my alert settings"]
+  },
+  "_notes": {
+    "alert_types": ["restock", "queue", "social", "market", "deal"],
+    "opt_in_behavior": "Users opt into specific alert types. No @mentions by default.",
+    "silent_default": "Alerts are always sent to Discord. Mentions only if users/roles opted in.",
+    "how_to_opt_in": "Message 'add pokemon alerts' or 'add restock pings' in the designated channel."
+  }
+}

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon TCG Investment Decision Flowchart</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #a0aec0;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #cbd5e0;
+        }
+
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+
+        .legend-color.start { background: #4ade80; }
+        .legend-color.decision { background: #fbbf24; }
+        .legend-color.action { background: #60a5fa; }
+        .legend-color.result { background: #a78bfa; }
+        .legend-color.data { background: #f472b6; }
+
+        .flowchart-wrapper {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-x: auto;
+        }
+
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+
+        .data-panel {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .panel-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .panel-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            color: #f6d365;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tier-grid {
+            display: grid;
+            gap: 10px;
+        }
+
+        .tier-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        .tier-budget { background: linear-gradient(135deg, #10b98120, #05966940); border-left: 4px solid #10b981; }
+        .tier-mid { background: linear-gradient(135deg, #3b82f620, #2563eb40); border-left: 4px solid #3b82f6; }
+        .tier-premium { background: linear-gradient(135deg, #8b5cf620, #7c3aed40); border-left: 4px solid #8b5cf6; }
+        .tier-grail { background: linear-gradient(135deg, #f59e0b20, #d9770640); border-left: 4px solid #f59e0b; }
+
+        .tier-label { font-weight: 500; }
+        .tier-range { color: #a0aec0; font-size: 0.85rem; }
+
+        .signal-list {
+            list-style: none;
+        }
+
+        .signal-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+        }
+
+        .signal-list li:last-child { border-bottom: none; }
+
+        .signal-emoji { font-size: 1.2rem; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f6d365;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: #a0aec0;
+            margin-top: 4px;
+        }
+
+        .card-examples {
+            margin-top: 16px;
+        }
+
+        .card-tag {
+            display: inline-block;
+            padding: 6px 12px;
+            margin: 4px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            background: rgba(246, 211, 101, 0.15);
+            color: #f6d365;
+            border: 1px solid rgba(246, 211, 101, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.8rem; }
+            .flowchart-wrapper { padding: 15px; }
+            .legend { gap: 15px; }
+        }
+
+        /* Error message styling */
+        .mermaid-error {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid #ef4444;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            color: #fca5a5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Pokémon TCG Investment Decision Flow</h1>
+            <p>A systematic approach to evaluating cards using price, demand, and population data for optimal buy/hold/sell decisions</p>
+        </header>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color start"></div>
+                <span>Start/Entry</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color decision"></div>
+                <span>Decision Point</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color data"></div>
+                <span>Data Analysis</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color action"></div>
+                <span>Action Step</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color result"></div>
+                <span>Outcome</span>
+            </div>
+        </div>
+
+        <div class="flowchart-wrapper">
+            <div class="mermaid">
+%%{init: {'theme': 'dark', 'flowchart': {'useMaxWidth': true, 'htmlLabels': true, 'curve': 'basis'}}}%%
+flowchart TD
+    %% Styling classes
+    classDef startEnd fill:#4ade80,stroke:#22c55e,stroke-width:3px,color:#064e3b
+    classDef decision fill:#fbbf24,stroke:#f59e0b,stroke-width:2px,color:#78350f
+    classDef data fill:#f472b6,stroke:#ec4899,stroke-width:2px,color:#831843
+    classDef action fill:#60a5fa,stroke:#3b82f6,stroke-width:2px,color:#1e3a8a
+    classDef outcome fill:#a78bfa,stroke:#8b5cf6,stroke-width:2px,color:#5b21b6
+
+    %% Main flow - simplified
+    START(["🏁 Card Discovery"]) --> IDENTIFY["📋 Identify Card Details"]
+    
+    IDENTIFY --> DATA["📊 Collect Market Data"]
+    
+    DATA --> TIER["💰 Determine Market Tier"]
+    
+    TIER --> BUDGET["💚 Budget Tier<br/>$45-$100"]
+    TIER --> MID["💙 Mid-Range<br/>$100-$200"]
+    TIER --> PREMIUM["💜 Premium<br/>$200-$350"]
+    TIER --> GRAIL["🧡 Grail Tier<br/>$350+"]
+    
+    BUDGET --> DEMAND["Demand Score > 80?"]
+    MID --> POP["PSA 10 Pop < 1000?"]
+    PREMIUM --> CONDITION["Card Condition"]
+    GRAIL --> AUTHENTIC["Authenticity Verified?"]
+    
+    DEMAND -->|Yes| BUDGET_PRICE{"Price < $75?"}
+    DEMAND -->|No| WATCH1["👀 Watch List"]
+    
+    POP -->|Yes| BUYPOP["🟢 STRONG BUY"]
+    POP -->|No| HYPE["Set/Card Hyped?"]
+    
+    CONDITION -->|NM/Mint| GRADE["Grade Potential?"]
+    CONDITION -->|LP/MP| RAWSELL["💙 Sell Raw"]
+    
+    AUTHENTIC -->|Yes| GRAILHOLD["🟡 HOLD/SLAB"]
+    AUTHENTIC -->|No| PASS["🚫 PASS"]
+    
+    BUDGET_PRICE -->|Yes| BUDGETBUY["🟢 BUY NOW"]
+    BUDGET_PRICE -->|No| WAIT["🟡 WAIT"]
+    
+    HYPE -->|Yes| MIDBUY["🟡 MODERATE BUY"]
+    HYPE -->|No| SKIP["🔴 SKIP"]
+    
+    GRADE -->|PSA10| SUBMIT["📮 Submit to PSA"]
+    GRADE -->|PSA8-9| SELLRAW["💰 Sell Raw"]
+    
+    %% Monitor paths
+    BUDGETBUY --> MONITOR["📱 Monitor Price"]
+    MIDBUY --> MONITOR
+    BUYPOP --> MONITOR
+    SUBMIT --> SLABBED["🏆 Graded Card"]
+    
+    %% Exit strategies
+    MONITOR --> EXIT_TARGET["Exit Target Met?"]
+    SLABBED --> GRADED_PREM["Graded Premium?"]
+    WATCH1 --> REASSESS["Reassess Quarterly"]
+    
+    EXIT_TARGET -->|Yes| SELL["💵 SELL"]
+    EXIT_TARGET -->|No| HOLD["📦 HOLD"]
+    
+    GRADED_PREM -->|3x+| LIST["📤 List Graded"]
+    GRADED_PREM -->|<2x| KEEP["🗄️ Portfolio Hold"]
+    
+    REASSESS --> DATA
+    
+    SELL --> EXIT(["🏆 EXIT"])
+    HOLD --> MONITOR
+    LIST --> EXIT
+    KEEP --> PORTFOLIO(["📊 Portfolio"])
+    
+    %% Apply styles
+    class START,EXIT,PORTFOLIO startEnd
+    class IDENTIFY,TIER,DEMAND,POP,CONDITION,AUTHENTIC,BUDGET_PRICE,HYPE,GRADE,EXIT_TARGET,GRADED_PREM,REASSESS decision
+    class DATA data
+    class BUDGET,MID,PREMIUM,GRAIL,BUDGETBUY,MIDBUY,BUYPOP,WAIT,WATCH1,SKIP,RAWSELL,SELLRAW,SUBMIT,MONITOR,SELL,HOLD,LIST,KEEP,PASS,SLABBED,GRAILHOLD action
+    class BUDGET_PRICE,HYPE outcome
+            </div>
+        </div>
+
+        <div class="data-panel">
+            <div class="panel-card">
+                <h3>📊 Market Tiers (From $45-$485 Range)</h3>
+                <div class="tier-grid">
+                    <div class="tier-item tier-budget">
+                        <span class="tier-label">💚 Budget</span>
+                        <span class="tier-range">$45 - $100</span>
+                    </div>
+                    <div class="tier-item tier-mid">
+                        <span class="tier-label">💙 Mid-Range</span>
+                        <span class="tier-range">$100 - $200</span>
+                    </div>
+                    <div class="tier-item tier-premium">
+                        <span class="tier-label">💜 Premium</span>
+                        <span class="tier-range">$200 - $350</span>
+                    </div>
+                    <div class="tier-item tier-grail">
+                        <span class="tier-label">🧡 Grail</span>
+                        <span class="tier-range">$350+</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h3>🎯 Buy Signals</h3>
+                <ul class="signal-list">
+                    <li><span class="signal-emoji">🟢</span> <strong>STRONG BUY:</strong> High demand (>80) + low price (<$75)</li>
+                    <li><span class="signal-emoji">🟢</span> <strong>BUY:</strong> Low PSA population (<1000) + NM condition</li>
+                    <li><span class="signal-emoji">🟡</span> <strong>HOLD/SLAB:</strong> Grail tier with authenticity verified</li>
+                    <li><span class="signal-emoji">🟡</span> <strong>MODERATE BUY:</strong> Mid-range + hype present</li>
+                    <li><span class="signal-emoji">🔴</span> <strong>SKIP:</strong> High pop + no hype</li>
+                    <li><span class="signal-emoji">👀</span> <strong>WATCH:</strong> Low demand, monitor for dip</li>
+                </ul>
+            </div>
+
+            <div class="panel-card">
+                <h3>📈 Key Decision Metrics</h3>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-value">60-105</div>
+                        <div class="stat-label">Demand Score Range</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value"><1000</div>
+                        <div class="stat-label">Low Pop Threshold</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">25%</div>
+                        <div class="stat-label">Profit Exit Target</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value">3x+</div>
+                        <div class="stat-label">Graded Premium</div>
+                    </div>
+                </div>
+                <div class="card-examples">
+                    <div class="card-tag">SIR Rares</div>
+                    <div class="card-tag">Alt Arts</div>
+                    <div class="card-tag">EX Full Arts</div>
+                    <div class="card-tag">Secret Rares</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', function() {
+            mermaid.initialize({
+                startOnLoad: false,
+                theme: 'dark',
+                securityLevel: 'loose',
+                flowchart: {
+                    useMaxWidth: true,
+                    htmlLabels: true,
+                    curve: 'basis',
+                    padding: 15
+                },
+                themeCSS: `
+                    .node rect, .node circle, .node ellipse, .node polygon {
+                        stroke-width: 2px;
+                    }
+                    .edgeLabel {
+                        background-color: #1a1a2e;
+                        color: #fff;
+                    }
+                `
+            });
+            
+            // Run mermaid with error handling
+            mermaid.run({
+                querySelector: '.mermaid'
+            }).catch(function(error) {
+                console.error('Mermaid rendering error:', error);
+                document.querySelectorAll('.mermaid').forEach(function(el) {
+                    el.innerHTML = '<div class="mermaid-error">⚠️ Flowchart rendering error. Please refresh the page.</div>';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

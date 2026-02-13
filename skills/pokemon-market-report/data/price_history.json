@@ -1,0 +1,45 @@
+{
+  "cards": {},
+  "snapshots": [
+    {
+      "date": "2026-02-11",
+      "prices": {
+        "Cynthia's Garchomp ex|Destined Rivals": 145.0,
+        "Team Rocket's Giovanni|Destined Rivals": 125.0,
+        "Charizard VMAX|Prismatic Evolutions": 95.0,
+        "Miraidon ex|Paradox Rift": 65.0,
+        "Iron Valiant ex|Paradox Rift": 55.0
+      }
+    },
+    {
+      "date": "2026-02-11",
+      "prices": {
+        "Cynthia's Garchomp ex|Destined Rivals": 190.0,
+        "Team Rocket's Giovanni|Destined Rivals": 31.0,
+        "Charizard VMAX|Prismatic Evolutions": 19.99,
+        "Miraidon ex|Paradox Rift": 15.0,
+        "Iron Valiant ex|Paradox Rift": 24.99
+      }
+    },
+    {
+      "date": "2026-02-11",
+      "prices": {
+        "Cynthia's Garchomp ex|Destined Rivals": 190.0,
+        "Team Rocket's Giovanni|Destined Rivals": 28.0,
+        "Charizard VMAX|Prismatic Evolutions": 19.99,
+        "Miraidon ex|Paradox Rift": 15.0,
+        "Iron Valiant ex|Paradox Rift": 24.99
+      }
+    },
+    {
+      "date": "2026-02-11",
+      "prices": {
+        "Cynthia's Garchomp ex|Destined Rivals": 190.0,
+        "Team Rocket's Giovanni|Destined Rivals": 29.98,
+        "Charizard VMAX|Prismatic Evolutions": 19.47,
+        "Miraidon ex|Paradox Rift": 15.0,
+        "Iron Valiant ex|Paradox Rift": 24.99
+      }
+    }
+  ]
+}

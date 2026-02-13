@@ -1,0 +1,13 @@
+{
+  "_info": "Historical JP/EN price gap data",
+  "_created": "2026-02-12",
+  "_format": "card_name: [{timestamp, raw_gap_pct, psa10_gap_pct, grab_slab_roi}]",
+  "Umbreon VMAX": [
+    {
+      "timestamp": "2026-02-12T18:22:18.757518",
+      "raw_gap_pct": null,
+      "psa10_gap_pct": null,
+      "grab_slab_roi": null
+    }
+  ]
+}

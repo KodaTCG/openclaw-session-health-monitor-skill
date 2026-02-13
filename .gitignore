@@ -1,0 +1,18 @@
+# Sensitive credentials
+.moltbook-credentials.json
+**/api-keys.json
+**/.env
+**/*.key
+**/*.pem
+
+# Temporary files
+*.tmp
+*.log
+.DS_Store
+
+# Build artifacts
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc

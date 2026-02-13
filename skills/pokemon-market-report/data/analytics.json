@@ -1,0 +1,1307 @@
+{
+  "daily_reports": [
+    {
+      "date": "2026-02-11",
+      "total_analyzed": 15,
+      "recommendations": [
+        {
+          "card": "Cynthia's Garchomp ex",
+          "price": 145.0,
+          "change": 12.0,
+          "signal": "BUY",
+          "reason": "Price 24% below market avg",
+          "target": "$208.57",
+          "confidence": "HIGH",
+          "data_quality": 48,
+          "avg_market": 189.609375,
+          "market_source": "Brave + eBay"
+        },
+        {
+          "card": "Mewtwo VMAX",
+          "price": 85.0,
+          "change": 4.0,
+          "signal": "HOLD",
+          "reason": "Price near market average",
+          "target": "$19.98",
+          "confidence": "MEDIUM",
+          "data_quality": 32,
+          "avg_market": 86.115,
+          "market_source": "Brave + eBay"
+        }
+      ],
+      "top_mover": "Archeops"
+    },
+    {
+      "date": "2026-02-11",
+      "recommendations": {
+        "BUY": [],
+        "SELL": [],
+        "RISING_STAR": [],
+        "FALLING_KNIFE": [],
+        "HOLD": [
+          "Umbreon ex SIR",
+          "Archeops",
+          "Cynthia's Garchomp ex",
+          "Splash Frog",
+          "Charizard VMAX",
+          "Mewtwo VMAX",
+          "Espeon ex",
+          "Team Rocket's Giovanni",
+          "Lugia VSTAR",
+          "Vaporeon ex",
+          "Giratina VSTAR",
+          "Jolteon ex",
+          "Flareon ex",
+          "Jirachi",
+          "Miraidon ex",
+          "Palkia VSTAR",
+          "Iron Valiant ex",
+          "Manaphy",
+          "Tapu Koko",
+          "Radiant Greninja"
+        ]
+      },
+      "market_sentiment": "Neutral/Cautious",
+      "total_cards": 20
+    },
+    {
+      "date": "2026-02-11",
+      "recommendations": {
+        "BUY": [],
+        "SELL": [],
+        "RISING_STAR": [],
+        "FALLING_KNIFE": [],
+        "HOLD": [
+          "Umbreon ex SIR",
+          "Archeops",
+          "Cynthia's Garchomp ex",
+          "Splash Frog",
+          "Charizard VMAX",
+          "Mewtwo VMAX",
+          "Espeon ex",
+          "Team Rocket's Giovanni",
+          "Lugia VSTAR",
+          "Vaporeon ex",
+          "Giratina VSTAR",
+          "Jolteon ex",
+          "Flareon ex",
+          "Jirachi",
+          "Miraidon ex",
+          "Palkia VSTAR",
+          "Iron Valiant ex",
+          "Manaphy",
+          "Tapu Koko",
+          "Radiant Greninja"
+        ]
+      },
+      "market_sentiment": "Neutral/Cautious",
+      "total_cards": 20
+    },
+    {
+      "date": "2026-02-11",
+      "recommendations": {
+        "BUY": [],
+        "SELL": [],
+        "RISING_STAR": [],
+        "FALLING_KNIFE": [],
+        "HOLD": [
+          "Umbreon ex SIR",
+          "Archeops",
+          "Cynthia's Garchomp ex",
+          "Splash Frog",
+          "Charizard VMAX",
+          "Mewtwo VMAX",
+          "Espeon ex",
+          "Team Rocket's Giovanni",
+          "Lugia VSTAR",
+          "Vaporeon ex",
+          "Giratina VSTAR",
+          "Jolteon ex",
+          "Flareon ex",
+          "Jirachi",
+          "Miraidon ex",
+          "Palkia VSTAR",
+          "Iron Valiant ex",
+          "Manaphy",
+          "Tapu Koko",
+          "Radiant Greninja"
+        ]
+      },
+      "market_sentiment": "Neutral/Cautious",
+      "total_cards": 20
+    },
+    {
+      "date": "2026-02-11",
+      "recommendations": {
+        "BUY": [],
+        "SELL": [],
+        "RISING_STAR": [],
+        "FALLING_KNIFE": [],
+        "HOLD": [
+          "Umbreon ex SIR",
+          "Archeops",
+          "Cynthia's Garchomp ex",
+          "Splash Frog",
+          "Charizard VMAX",
+          "Mewtwo VMAX",
+          "Espeon ex",
+          "Team Rocket's Giovanni",
+          "Lugia VSTAR",
+          "Vaporeon ex",
+          "Giratina VSTAR",
+          "Jolteon ex",
+          "Flareon ex",
+          "Jirachi",
+          "Miraidon ex",
+          "Palkia VSTAR",
+          "Iron Valiant ex",
+          "Manaphy",
+          "Tapu Koko",
+          "Radiant Greninja"
+        ]
+      },
+      "market_sentiment": "Neutral/Cautious",
+      "total_cards": 20
+    },
+    {
+      "date": "2026-02-11",
+      "recommendations": {
+        "BUY": [],
+        "SELL": [],
+        "RISING_STAR": [],
+        "FALLING_KNIFE": [],
+        "HOLD": [
+          "Umbreon ex SIR",
+          "Archeops",
+          "Cynthia's Garchomp ex",
+          "Splash Frog",
+          "Charizard VMAX",
+          "Mewtwo VMAX",
+          "Espeon ex",
+          "Team Rocket's Giovanni",
+          "Lugia VSTAR",
+          "Vaporeon ex",
+          "Giratina VSTAR",
+          "Jolteon ex",
+          "Flareon ex",
+          "Jirachi",
+          "Miraidon ex",
+          "Palkia VSTAR",
+          "Iron Valiant ex",
+          "Manaphy",
+          "Tapu Koko",
+          "Radiant Greninja"
+        ]
+      },
+      "market_sentiment": "Neutral/Cautious",
+      "total_cards": 20
+    },
+    {
+      "date": "2026-02-11",
+      "recommendations": {
+        "BUY": [
+          "Umbreon ex SIR",
+          "Archeops",
+          "Cynthia's Garchomp ex",
+          "Splash Frog",
+          "Team Rocket's Giovanni",
+          "Lugia VSTAR",
+          "Giratina VSTAR",
+          "Jirachi",
+          "Miraidon ex"
+        ],
+        "SELL": [
+          "Iron Valiant ex",
+          "Radiant Greninja"
+        ],
+        "RISING_STAR": [],
+        "FALLING_KNIFE": [],
+        "HOLD": [
+          "Charizard VMAX",
+          "Mewtwo VMAX",
+          "Espeon ex",
+          "Vaporeon ex",
+          "Jolteon ex",
+          "Flareon ex",
+          "Palkia VSTAR",
+          "Manaphy",
+          "Tapu Koko"
+        ]
+      },
+      "market_sentiment": "Neutral/Cautious",
+      "total_cards": 20
+    },
+    {
+      "date": "2026-02-11",
+      "recommendations": {
+        "BUY": [
+          "Umbreon ex SIR",
+          "Archeops",
+          "Cynthia's Garchomp ex",
+          "Splash Frog",
+          "Team Rocket's Giovanni",
+          "Lugia VSTAR",
+          "Giratina VSTAR",
+          "Jirachi",
+          "Miraidon ex"
+        ],
+        "SELL": [
+          "Iron Valiant ex",
+          "Radiant Greninja"
+        ],
+        "RISING_STAR": [],
+        "FALLING_KNIFE": [],
+        "HOLD": [
+          "Charizard VMAX",
+          "Mewtwo VMAX",
+          "Espeon ex",
+          "Vaporeon ex",
+          "Jolteon ex",
+          "Flareon ex",
+          "Palkia VSTAR",
+          "Manaphy",
+          "Tapu Koko"
+        ]
+      },
+      "market_sentiment": "Neutral/Cautious",
+      "total_cards": 20
+    },
+    {
+      "date": "2026-02-11",
+      "recommendations": {
+        "BUY": [
+          "Umbreon ex SIR",
+          "Archeops",
+          "Cynthia's Garchomp ex",
+          "Splash Frog",
+          "Team Rocket's Giovanni",
+          "Lugia VSTAR",
+          "Giratina VSTAR",
+          "Jirachi",
+          "Miraidon ex"
+        ],
+        "SELL": [
+          "Iron Valiant ex",
+          "Radiant Greninja"
+        ],
+        "RISING_STAR": [],
+        "FALLING_KNIFE": [],
+        "HOLD": [
+          "Charizard VMAX",
+          "Mewtwo VMAX",
+          "Espeon ex",
+          "Vaporeon ex",
+          "Jolteon ex",
+          "Flareon ex",
+          "Palkia VSTAR",
+          "Manaphy",
+          "Tapu Koko"
+        ]
+      },
+      "market_sentiment": "Neutral/Cautious",
+      "total_cards": 20
+    },
+    {
+      "date": "2026-02-11",
+      "recommendations": {
+        "BUY": [
+          "Umbreon ex SIR",
+          "Archeops",
+          "Cynthia's Garchomp ex",
+          "Splash Frog",
+          "Team Rocket's Giovanni",
+          "Lugia VSTAR",
+          "Giratina VSTAR",
+          "Jirachi",
+          "Miraidon ex"
+        ],
+        "SELL": [
+          "Iron Valiant ex",
+          "Radiant Greninja"
+        ],
+        "RISING_STAR": [],
+        "FALLING_KNIFE": [],
+        "HOLD": [
+          "Charizard VMAX",
+          "Mewtwo VMAX",
+          "Espeon ex",
+          "Vaporeon ex",
+          "Jolteon ex",
+          "Flareon ex",
+          "Palkia VSTAR",
+          "Manaphy",
+          "Tapu Koko"
+        ]
+      },
+      "market_sentiment": "Neutral/Cautious",
+      "total_cards": 20
+    },
+    {
+      "date": "2026-02-11",
+      "recommendations": {
+        "BUY": [
+          "Umbreon ex SIR",
+          "Archeops",
+          "Cynthia's Garchomp ex",
+          "Splash Frog",
+          "Team Rocket's Giovanni",
+          "Lugia VSTAR",
+          "Giratina VSTAR",
+          "Jirachi",
+          "Miraidon ex"
+        ],
+        "SELL": [
+          "Iron Valiant ex",
+          "Radiant Greninja"
+        ],
+        "RISING_STAR": [],
+        "FALLING_KNIFE": [],
+        "HOLD": [
+          "Charizard VMAX",
+          "Mewtwo VMAX",
+          "Espeon ex",
+          "Vaporeon ex",
+          "Jolteon ex",
+          "Flareon ex",
+          "Palkia VSTAR",
+          "Manaphy",
+          "Tapu Koko"
+        ]
+      },
+      "market_sentiment": "Neutral/Cautious",
+      "total_cards": 20
+    },
+    {
+      "date": "2026-02-11",
+      "recommendations": {
+        "BUY": [
+          "Umbreon ex SIR",
+          "Archeops",
+          "Cynthia's Garchomp ex",
+          "Splash Frog",
+          "Team Rocket's Giovanni",
+          "Lugia VSTAR",
+          "Giratina VSTAR",
+          "Jirachi",
+          "Miraidon ex"
+        ],
+        "SELL": [
+          "Iron Valiant ex",
+          "Radiant Greninja"
+        ],
+        "RISING_STAR": [],
+        "FALLING_KNIFE": [],
+        "HOLD": [
+          "Charizard VMAX",
+          "Mewtwo VMAX",
+          "Espeon ex",
+          "Vaporeon ex",
+          "Jolteon ex",
+          "Flareon ex",
+          "Palkia VSTAR",
+          "Manaphy",
+          "Tapu Koko"
+        ]
+      },
+      "market_sentiment": "Neutral/Cautious",
+      "total_cards": 20
+    },
+    {
+      "date": "2026-02-11",
+      "recommendations": {
+        "BUY": [
+          "Umbreon ex SIR",
+          "Archeops",
+          "Cynthia's Garchomp ex",
+          "Splash Frog",
+          "Team Rocket's Giovanni",
+          "Lugia VSTAR",
+          "Giratina VSTAR",
+          "Jirachi",
+          "Miraidon ex"
+        ],
+        "SELL": [
+          "Iron Valiant ex",
+          "Radiant Greninja"
+        ],
+        "RISING_STAR": [],
+        "FALLING_KNIFE": [],
+        "HOLD": [
+          "Charizard VMAX",
+          "Mewtwo VMAX",
+          "Espeon ex",
+          "Vaporeon ex",
+          "Jolteon ex",
+          "Flareon ex",
+          "Palkia VSTAR",
+          "Manaphy",
+          "Tapu Koko"
+        ]
+      },
+      "market_sentiment": "Neutral/Cautious",
+      "total_cards": 20
+    },
+    {
+      "date": "2026-02-11",
+      "recommendations": {
+        "BUY": [
+          "Umbreon ex SIR",
+          "Archeops",
+          "Cynthia's Garchomp ex",
+          "Splash Frog",
+          "Team Rocket's Giovanni",
+          "Lugia VSTAR",
+          "Giratina VSTAR",
+          "Jirachi",
+          "Miraidon ex"
+        ],
+        "SELL": [
+          "Iron Valiant ex",
+          "Radiant Greninja"
+        ],
+        "RISING_STAR": [],
+        "FALLING_KNIFE": [],
+        "HOLD": [
+          "Charizard VMAX",
+          "Mewtwo VMAX",
+          "Espeon ex",
+          "Vaporeon ex",
+          "Jolteon ex",
+          "Flareon ex",
+          "Palkia VSTAR",
+          "Manaphy",
+          "Tapu Koko"
+        ]
+      },
+      "market_sentiment": "Neutral/Cautious",
+      "total_cards": 20
+    },
+    {
+      "date": "2026-02-11",
+      "recommendations": {
+        "BUY": [],
+        "SELL": [],
+        "RISING_STAR": [],
+        "FALLING_KNIFE": [],
+        "HOLD": []
+      },
+      "market_sentiment": "Neutral",
+      "total_cards": 0
+    },
+    {
+      "date": "2026-02-11",
+      "recommendations": {
+        "BUY": [],
+        "SELL": [],
+        "RISING_STAR": [],
+        "FALLING_KNIFE": [],
+        "HOLD": [
+          "Umbreon ex",
+          "Giratina VSTAR",
+          "Rayquaza VMAX",
+          "Cynthia's Garchomp ex",
+          "Eevee evolutions",
+          "Mewtwo VMAX",
+          "Charizard VMAX",
+          "Pikachu VMAX",
+          "Lugia VSTAR",
+          "Iron Valiant ex",
+          "Archeops",
+          "Miraidon ex"
+        ]
+      },
+      "market_sentiment": "Neutral/Cautious",
+      "total_cards": 12
+    },
+    {
+      "date": "2026-02-11",
+      "recommendations": {
+        "BUY": [],
+        "SELL": [],
+        "RISING_STAR": [],
+        "FALLING_KNIFE": [],
+        "HOLD": [
+          "Giratina VSTAR",
+          "Cynthia's Garchomp ex",
+          "Umbreon ex",
+          "Rayquaza VMAX",
+          "Eevee evolutions",
+          "Charizard VMAX",
+          "Mewtwo VMAX",
+          "Pikachu VMAX",
+          "Lugia VSTAR",
+          "Iron Valiant ex",
+          "Archeops",
+          "Miraidon ex"
+        ]
+      },
+      "market_sentiment": "Neutral/Cautious",
+      "total_cards": 12
+    },
+    {
+      "date": "2026-02-11",
+      "recommendations": {
+        "BUY": [],
+        "SELL": [],
+        "RISING_STAR": [],
+        "FALLING_KNIFE": [],
+        "HOLD": [
+          "Cynthia's Garchomp ex",
+          "Giratina VSTAR",
+          "Umbreon ex",
+          "Rayquaza VMAX",
+          "Eevee evolutions",
+          "Pikachu VMAX",
+          "Charizard VMAX",
+          "Mewtwo VMAX",
+          "Iron Valiant ex",
+          "Archeops",
+          "Miraidon ex",
+          "Lugia VSTAR"
+        ]
+      },
+      "market_sentiment": "Neutral/Cautious",
+      "total_cards": 12
+    },
+    {
+      "date": "2026-02-11",
+      "recommendations": {
+        "BUY": [],
+        "SELL": [],
+        "RISING_STAR": [],
+        "FALLING_KNIFE": [],
+        "HOLD": [
+          "Cynthia's Garchomp ex",
+          "Giratina VSTAR",
+          "Umbreon ex",
+          "Mewtwo VMAX",
+          "Rayquaza VMAX",
+          "Eevee evolutions",
+          "Archeops",
+          "Pikachu VMAX",
+          "Lugia VSTAR",
+          "Charizard VMAX",
+          "Miraidon ex",
+          "Iron Valiant ex"
+        ]
+      },
+      "market_sentiment": "Neutral/Cautious",
+      "total_cards": 12
+    }
+  ],
+  "card_history": {
+    "Cynthia's Garchomp ex": {
+      "2026-02-11": {
+        "price": 145.0,
+        "signal": "BUY",
+        "change": 12.0
+      }
+    },
+    "Mewtwo VMAX": {
+      "2026-02-11": 85.0
+    },
+    "Umbreon ex SIR": {
+      "2026-02-11": {
+        "price": 350.0,
+        "signal": "BUY",
+        "change": 25.0
+      }
+    },
+    "Archeops": {
+      "2026-02-11": {
+        "price": 195.0,
+        "signal": "BUY",
+        "change": 18.0
+      }
+    },
+    "Splash Frog": {
+      "2026-02-11": {
+        "price": 125.0,
+        "signal": "BUY",
+        "change": 15.0
+      }
+    },
+    "Team Rocket's Giovanni": {
+      "2026-02-11": {
+        "price": 75.0,
+        "signal": "BUY",
+        "change": 8.5
+      }
+    },
+    "Lugia VSTAR": {
+      "2026-02-11": {
+        "price": 68.0,
+        "signal": "BUY",
+        "change": 9.0
+      }
+    },
+    "Giratina VSTAR": {
+      "2026-02-11": {
+        "price": 55.0,
+        "signal": "BUY",
+        "change": 7.0
+      }
+    },
+    "Jirachi": {
+      "2026-02-11": {
+        "price": 48.0,
+        "signal": "BUY",
+        "change": 4.5
+      }
+    },
+    "Miraidon ex": {
+      "2026-02-11": {
+        "price": 45.0,
+        "signal": "BUY",
+        "change": 5.0
+      }
+    },
+    "Iron Valiant ex": {
+      "2026-02-11": {
+        "price": 38.0,
+        "signal": "SELL",
+        "change": -2.0
+      }
+    },
+    "Radiant Greninja": {
+      "2026-02-11": {
+        "price": 22.0,
+        "signal": "SELL",
+        "change": -1.5
+      }
+    }
+  },
+  "selections": [
+    {
+      "date": "2026-02-11",
+      "card": "Cynthia's Garchomp ex",
+      "signal": "BUY",
+      "price": 145.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Mewtwo VMAX",
+      "signal": "HOLD",
+      "price": 85.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Umbreon ex SIR",
+      "signal": "BUY",
+      "price": 350.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Archeops",
+      "signal": "BUY",
+      "price": 195.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Cynthia's Garchomp ex",
+      "signal": "BUY",
+      "price": 145.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Splash Frog",
+      "signal": "BUY",
+      "price": 125.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Team Rocket's Giovanni",
+      "signal": "BUY",
+      "price": 75.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Lugia VSTAR",
+      "signal": "BUY",
+      "price": 68.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Giratina VSTAR",
+      "signal": "BUY",
+      "price": 55.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Jirachi",
+      "signal": "BUY",
+      "price": 48.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Miraidon ex",
+      "signal": "BUY",
+      "price": 45.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Iron Valiant ex",
+      "signal": "SELL",
+      "price": 38.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Radiant Greninja",
+      "signal": "SELL",
+      "price": 22.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Umbreon ex SIR",
+      "signal": "BUY",
+      "price": 350.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Archeops",
+      "signal": "BUY",
+      "price": 195.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Cynthia's Garchomp ex",
+      "signal": "BUY",
+      "price": 145.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Splash Frog",
+      "signal": "BUY",
+      "price": 125.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Team Rocket's Giovanni",
+      "signal": "BUY",
+      "price": 75.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Lugia VSTAR",
+      "signal": "BUY",
+      "price": 68.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Giratina VSTAR",
+      "signal": "BUY",
+      "price": 55.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Jirachi",
+      "signal": "BUY",
+      "price": 48.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Miraidon ex",
+      "signal": "BUY",
+      "price": 45.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Iron Valiant ex",
+      "signal": "SELL",
+      "price": 38.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Radiant Greninja",
+      "signal": "SELL",
+      "price": 22.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Umbreon ex SIR",
+      "signal": "BUY",
+      "price": 350.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Archeops",
+      "signal": "BUY",
+      "price": 195.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Cynthia's Garchomp ex",
+      "signal": "BUY",
+      "price": 145.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Splash Frog",
+      "signal": "BUY",
+      "price": 125.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Team Rocket's Giovanni",
+      "signal": "BUY",
+      "price": 75.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Lugia VSTAR",
+      "signal": "BUY",
+      "price": 68.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Giratina VSTAR",
+      "signal": "BUY",
+      "price": 55.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Jirachi",
+      "signal": "BUY",
+      "price": 48.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Miraidon ex",
+      "signal": "BUY",
+      "price": 45.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Iron Valiant ex",
+      "signal": "SELL",
+      "price": 38.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Radiant Greninja",
+      "signal": "SELL",
+      "price": 22.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Umbreon ex SIR",
+      "signal": "BUY",
+      "price": 350.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Archeops",
+      "signal": "BUY",
+      "price": 195.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Cynthia's Garchomp ex",
+      "signal": "BUY",
+      "price": 145.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Splash Frog",
+      "signal": "BUY",
+      "price": 125.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Team Rocket's Giovanni",
+      "signal": "BUY",
+      "price": 75.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Lugia VSTAR",
+      "signal": "BUY",
+      "price": 68.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Giratina VSTAR",
+      "signal": "BUY",
+      "price": 55.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Jirachi",
+      "signal": "BUY",
+      "price": 48.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Miraidon ex",
+      "signal": "BUY",
+      "price": 45.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Iron Valiant ex",
+      "signal": "SELL",
+      "price": 38.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Radiant Greninja",
+      "signal": "SELL",
+      "price": 22.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Umbreon ex SIR",
+      "signal": "BUY",
+      "price": 350.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Archeops",
+      "signal": "BUY",
+      "price": 195.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Cynthia's Garchomp ex",
+      "signal": "BUY",
+      "price": 145.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Splash Frog",
+      "signal": "BUY",
+      "price": 125.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Team Rocket's Giovanni",
+      "signal": "BUY",
+      "price": 75.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Lugia VSTAR",
+      "signal": "BUY",
+      "price": 68.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Giratina VSTAR",
+      "signal": "BUY",
+      "price": 55.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Jirachi",
+      "signal": "BUY",
+      "price": 48.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Miraidon ex",
+      "signal": "BUY",
+      "price": 45.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Iron Valiant ex",
+      "signal": "SELL",
+      "price": 38.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Radiant Greninja",
+      "signal": "SELL",
+      "price": 22.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Umbreon ex SIR",
+      "signal": "BUY",
+      "price": 350.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Archeops",
+      "signal": "BUY",
+      "price": 195.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Cynthia's Garchomp ex",
+      "signal": "BUY",
+      "price": 145.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Splash Frog",
+      "signal": "BUY",
+      "price": 125.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Team Rocket's Giovanni",
+      "signal": "BUY",
+      "price": 75.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Lugia VSTAR",
+      "signal": "BUY",
+      "price": 68.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Giratina VSTAR",
+      "signal": "BUY",
+      "price": 55.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Jirachi",
+      "signal": "BUY",
+      "price": 48.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Miraidon ex",
+      "signal": "BUY",
+      "price": 45.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Iron Valiant ex",
+      "signal": "SELL",
+      "price": 38.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Radiant Greninja",
+      "signal": "SELL",
+      "price": 22.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Umbreon ex SIR",
+      "signal": "BUY",
+      "price": 350.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Archeops",
+      "signal": "BUY",
+      "price": 195.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Cynthia's Garchomp ex",
+      "signal": "BUY",
+      "price": 145.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Splash Frog",
+      "signal": "BUY",
+      "price": 125.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Team Rocket's Giovanni",
+      "signal": "BUY",
+      "price": 75.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Lugia VSTAR",
+      "signal": "BUY",
+      "price": 68.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Giratina VSTAR",
+      "signal": "BUY",
+      "price": 55.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Jirachi",
+      "signal": "BUY",
+      "price": 48.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Miraidon ex",
+      "signal": "BUY",
+      "price": 45.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Iron Valiant ex",
+      "signal": "SELL",
+      "price": 38.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Radiant Greninja",
+      "signal": "SELL",
+      "price": 22.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Umbreon ex SIR",
+      "signal": "BUY",
+      "price": 350.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Archeops",
+      "signal": "BUY",
+      "price": 195.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Cynthia's Garchomp ex",
+      "signal": "BUY",
+      "price": 145.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Splash Frog",
+      "signal": "BUY",
+      "price": 125.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Team Rocket's Giovanni",
+      "signal": "BUY",
+      "price": 75.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Lugia VSTAR",
+      "signal": "BUY",
+      "price": 68.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Giratina VSTAR",
+      "signal": "BUY",
+      "price": 55.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Jirachi",
+      "signal": "BUY",
+      "price": 48.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Miraidon ex",
+      "signal": "BUY",
+      "price": 45.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Iron Valiant ex",
+      "signal": "SELL",
+      "price": 38.0,
+      "outcome": null
+    },
+    {
+      "date": "2026-02-11",
+      "card": "Radiant Greninja",
+      "signal": "SELL",
+      "price": 22.0,
+      "outcome": null
+    }
+  ],
+  "last_updated": "2026-02-11"
+}

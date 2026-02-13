@@ -1,0 +1,22 @@
+{
+  "sheoldred,-the-apocalypse-mythic": {
+    "card_name": "Sheoldred, the Apocalypse",
+    "set": "Dominaria United",
+    "rarity": "Mythic",
+    "game": "mtg",
+    "release_date": "2026-02-14",
+    "prices": {
+      "2026-02-12": 83.46
+    }
+  },
+  "the-one-ring-mythic": {
+    "card_name": "The One Ring",
+    "set": "The Lord of the Rings: Tales of Middle-earth",
+    "rarity": "Mythic",
+    "game": "mtg",
+    "release_date": "2023-06-23",
+    "prices": {
+      "2026-02-12": 95.12
+    }
+  }
+}

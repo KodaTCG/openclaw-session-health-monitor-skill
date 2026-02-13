@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon TCG Card Market Analysis - Bubble Graph</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #fff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #e94560, #ff6b6b, #ffd93d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #a0a0a0;
+            font-size: 1.1rem;
+        }
+
+        .chart-container {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+        }
+
+        .tooltip {
+            position: absolute;
+            background: rgba(0, 0, 0, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 15px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            max-width: 280px;
+            z-index: 1000;
+        }
+
+        .tooltip-card-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #ffd93d;
+            margin-bottom: 8px;
+        }
+
+        .tooltip-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .tooltip-label {
+            color: #888;
+        }
+
+        .tooltip-value {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .tooltip-rarity {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .axis {
+            font-size: 12px;
+            color: #888;
+        }
+
+        .axis path,
+        .axis line {
+            stroke: #444;
+        }
+
+        .grid line {
+            stroke: #333;
+            stroke-dasharray: 2, 2;
+            opacity: 0.5;
+        }
+
+        .grid path {
+            stroke-width: 0;
+        }
+
+        .axis-label {
+            fill: #aaa;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .bubble {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            stroke: rgba(255, 255, 255, 0.3);
+            stroke-width: 2px;
+        }
+
+        .bubble:hover {
+            stroke: #fff;
+            stroke-width: 3px;
+            filter: brightness(1.2);
+        }
+
+        .size-legend {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .size-legend-title {
+            color: #888;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .size-legend-items {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 20px;
+        }
+
+        .size-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .size-circle {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+        }
+
+        .size-label {
+            font-size: 0.7rem;
+            color: #888;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #e94560;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            .chart-container {
+                padding: 15px;
+            }
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔥 Pokémon TCG Market Analysis</h1>
+            <p class="subtitle">Price vs Popularity • Bubble Size = PSA 10 Population</p>
+        </header>
+
+        <div class="chart-container">
+            <div class="legend" id="legend"></div>
+            <div id="chart"></div>
+            
+            <div class="size-legend">
+                <div class="size-legend-title">PSA 10 Population (Graded Count)</div>
+                <div class="size-legend-items">
+                    <div class="size-item">
+                        <div class="size-circle" style="width: 15px; height: 15px;"></div>
+                        <span class="size-label">100</span>
+                    </div>
+                    <div class="size-item">
+                        <div class="size-circle" style="width: 30px; height: 30px;"></div>
+                        <span class="size-label">500</span>
+                    </div>
+                    <div class="size-item">
+                        <div class="size-circle" style="width: 45px; height: 45px;"></div>
+                        <span class="size-label">2,000</span>
+                    </div>
+                    <div class="size-item">
+                        <div class="size-circle" style="width: 60px; height: 60px;"></div>
+                        <span class="size-label">5,000+</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-value" id="avg-price">$0</div>
+                <div class="stat-label">Avg Price</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="avg-pop">0</div>
+                <div class="stat-label">Avg PSA 10 Pop</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="premium-card">-</div>
+                <div class="stat-label">Most Valuable</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="popular-card">-</div>
+                <div class="stat-label">Most Popular</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+
+    <script>
+        // Pokémon TCG Card Data
+        const cardData = [
+            {
+                name: "Charizard VMAX",
+                set: "Champion's Path",
+                number: "74",
+                rarity: "Rainbow Rare",
+                rarityType: "secret",
+                price: 485,
+                popularity: 98,
+                psa10: 3852
+            },
+            {
+                name: "Umbreon VMAX Alt Art",
+                set: "Evolving Skies",
+                number: "215",
+                rarity: "Alt Art",
+                rarityType: "alt",
+                price: 420,
+                popularity: 95,
+                psa10: 1847
+            },
+            {
+                name: "Rayquaza VMAX Alt Art",
+                set: "Evolving Skies",
+                number: "218",
+                rarity: "Alt Art",
+                rarityType: "alt",
+                price: 385,
+                popularity: 94,
+                psa10: 1634
+            },
+            {
+                name: "Lugia V Alt Art",
+                set: "Silver Tempest",
+                number: "186",
+                rarity: "Alt Art",
+                rarityType: "alt",
+                price: 295,
+                popularity: 92,
+                psa10: 2456
+            },
+            {
+                name: "Charizard V Alt Art",
+                set: "Brilliant Stars",
+                number: "154",
+                rarity: "Alt Art",
+                rarityType: "alt",
+                price: 265,
+                popularity: 93,
+                psa10: 2875
+            },
+            {
+                name: "Pikachu VMAX",
+                set: "Vivid Voltage",
+                number: "44",
+                rarity: "Rainbow Rare",
+                rarityType: "secret",
+                price: 225,
+                popularity: 90,
+                psa10: 5234
+            },
+            {
+                name: "Blastoise VMAX",
+                set: "Battle Styles",
+                number: "182",
+                rarity: "Rainbow Rare",
+                rarityType: "secret",
+                price: 185,
+                popularity: 78,
+                psa10: 3421
+            },
+            {
+                name: "Mew VMAX",
+                set: "Fusion Strike",
+                number: "269",
+                rarity: "Rainbow Rare",
+                rarityType: "secret",
+                price: 165,
+                popularity: 82,
+                psa10: 4567
+            },
+            {
+                name: "Eternatus VMAX",
+                set: "Darkness Ablaze",
+                number: "117",
+                rarity: "Rainbow Rare",
+                rarityType: "secret",
+                price: 145,
+                popularity: 72,
+                psa10: 2890
+            },
+            {
+                name: "Gengar VMAX Alt Art",
+                set: "Fusion Strike",
+                number: "271",
+                rarity: "Alt Art",
+                rarityType: "alt",
+                price: 135,
+                popularity: 86,
+                psa10: 1923
+            },
+            {
+                name: "Lucario VSTAR",
+                set: "Astral Radiance",
+                number: "214",
+                rarity: "Rainbow Rare",
+                rarityType: "secret",
+                price: 95,
+                popularity: 76,
+                psa10: 2156
+            },
+            {
+                name: "Dragonite V Alt Art",
+                set: "Evolutions",
+                number: "191",
+                rarity: "Alt Art",
+                rarityType: "alt",
+                price: 85,
+                popularity: 80,
+                psa10: 3876
+            },
+            {
+                name: "Venusaur VMAX",
+                set: "Champions Path",
+                number: "75",
+                rarity: "Rainbow Rare",
+                rarityType: "secret",
+                price: 75,
+                popularity: 68,
+                psa10: 1654
+            },
+            {
+                name: "Rapid Strike Urshifu VMAX",
+                set: "Battle Styles",
+                number: "167",
+                rarity: "Full Art",
+                rarityType: "fullart",
+                price: 55,
+                popularity: 70,
+                psa10: 2987
+            },
+            {
+                name: "Sylveon V Alt Art",
+                set: "Evolving Skies",
+                number: "184",
+                rarity: "Alt Art",
+                rarityType: "alt",
+                price: 45,
+                popularity: 74,
+                psa10: 2134
+            }
+        ];
+
+        // Rarity color mapping
+        const rarityColors = {
+            alt: "#ff6b6b",
+            secret: "#ffd93d",
+            fullart: "#6bcb77",
+            hyper: "#4d96ff"
+        };
+
+        const rarityLabels = {
+            alt: "Alt Art",
+            secret: "Secret/Rainbow Rare",
+            fullart: "Full Art",
+            hyper: "Hyper Rare"
+        };
+
+        // Chart dimensions
+        const margin = { top: 40, right: 60, bottom: 70, left: 80 };
+        const containerWidth = document.getElementById('chart').offsetWidth;
+        const width = Math.min(containerWidth, 900) - margin.left - margin.right;
+        const height = 550 - margin.top - margin.bottom;
+
+        // Create SVG
+        const svg = d3.select("#chart")
+            .append("svg")
+            .attr("width", width + margin.left + margin.right)
+            .attr("height", height + margin.top + margin.bottom)
+            .append("g")
+            .attr("transform", `translate(${margin.left},${margin.top})`);
+
+        // Scales
+        const xScale = d3.scaleLinear()
+            .domain([0, 550])
+            .range([0, width])
+            .nice();
+
+        const yScale = d3.scaleLinear()
+            .domain([60, 105])
+            .range([height, 0])
+            .nice();
+
+        const sizeScale = d3.scaleSqrt()
+            .domain([0, 6000])
+            .range([8, 70]);
+
+        // Grid lines
+        function make_x_gridlines() {
+            return d3.axisBottom(xScale).ticks(10);
+        }
+
+        function make_y_gridlines() {
+            return d3.axisLeft(yScale).ticks(10);
+        }
+
+        svg.append("g")
+            .attr("class", "grid")
+            .attr("transform", `translate(0,${height})`)
+            .call(make_x_gridlines()
+                .tickSize(-height)
+                .tickFormat("")
+            );
+
+        svg.append("g")
+            .attr("class", "grid")
+            .call(make_y_gridlines()
+                .tickSize(-width)
+                .tickFormat("")
+            );
+
+        // X Axis
+        svg.append("g")
+            .attr("class", "axis")
+            .attr("transform", `translate(0,${height})`)
+            .call(d3.axisBottom(xScale).tickFormat(d => `$${d}`));
+
+        svg.append("text")
+            .attr("class", "axis-label")
+            .attr("x", width / 2)
+            .attr("y", height + 50)
+            .style("text-anchor", "middle")
+            .text("Card Price (USD)");
+
+        // Y Axis
+        svg.append("g")
+            .attr("class", "axis")
+            .call(d3.axisLeft(yScale));
+
+        svg.append("text")
+            .attr("class", "axis-label")
+            .attr("transform", "rotate(-90)")
+            .attr("x", -height / 2)
+            .attr("y", -60)
+            .style("text-anchor", "middle")
+            .text("Popularity / Demand Score (0-100)");
+
+        // Tooltip
+        const tooltip = d3.select("#tooltip");
+
+        // Bubbles
+        const bubbles = svg.selectAll(".bubble")
+            .data(cardData)
+            .enter()
+            .append("circle")
+            .attr("class", "bubble")
+            .attr("cx", d => xScale(d.price))
+            .attr("cy", d => yScale(d.popularity))
+            .attr("r", 0)
+            .style("fill", d => rarityColors[d.rarityType])
+            .style("opacity", 0.85)
+            .on("mouseover", function(event, d) {
+                tooltip.transition()
+                    .duration(200)
+                    .style("opacity", 1);
+                
+                const rarityColor = rarityColors[d.rarityType];
+                
+                tooltip.html(`
+                    <div class="tooltip-card-name">${d.name}</div>
+                    <div class="tooltip-row">
+                        <span class="tooltip-label">Set:</span>
+                        <span class="tooltip-value">${d.set}</span>
+                    </div>
+                    <div class="tooltip-row">
+                        <span class="tooltip-label">Number:</span>
+                        <span class="tooltip-value">#${d.number}</span>
+                    </div>
+                    <div class="tooltip-row">
+                        <span class="tooltip-label">Rarity:</span>
+                        <span class="tooltip-rarity" style="background: ${rarityColor}33; color: ${rarityColor}; border: 1px solid ${rarityColor};">${d.rarity}</span>
+                    </div>
+                    <div class="tooltip-row">
+                        <span class="tooltip-label">Price:</span>
+                        <span class="tooltip-value" style="color: #6bcb77;">$${d.price}</span>
+                    </div>
+                    <div class="tooltip-row">
+                        <span class="tooltip-label">Popularity:</span>
+                        <span class="tooltip-value">${d.popularity}/100</span>
+                    </div>
+                    <div class="tooltip-row">
+                        <span class="tooltip-label">PSA 10 Population:</span>
+                        <span class="tooltip-value">${d.psa10.toLocaleString()}</span>
+                    </div>
+                `)
+                .style("left", (event.pageX + 15) + "px")
+                .style("top", (event.pageY - 10) + "px");
+            })
+            .on("mouseout", function() {
+                tooltip.transition()
+                    .duration(300)
+                    .style("opacity", 0);
+            });
+
+        // Animate bubbles
+        bubbles.transition()
+            .duration(1000)
+            .delay((d, i) => i * 50)
+            .attr("r", d => sizeScale(d.psa10));
+
+        // Legend
+        const legend = d3.select("#legend");
+        Object.keys(rarityColors).forEach(key => {
+            const item = legend.append("div")
+                .attr("class", "legend-item");
+            
+            item.append("div")
+                .attr("class", "legend-color")
+                .style("background", rarityColors[key]);
+            
+            item.append("span")
+                .text(rarityLabels[key]);
+        });
+
+        // Update stats
+        const avgPrice = Math.round(cardData.reduce((sum, d) => sum + d.price, 0) / cardData.length);
+        const avgPop = Math.round(cardData.reduce((sum, d) => sum + d.psa10, 0) / cardData.length);
+        const premiumCard = cardData.reduce((max, d) => d.price > max.price ? d : max, cardData[0]);
+        const popularCard = cardData.reduce((max, d) => d.popularity > max.popularity ? d : max, cardData[0]);
+
+        document.getElementById('avg-price').textContent = `$${avgPrice}`;
+        document.getElementById('avg-pop').textContent = avgPop.toLocaleString();
+        document.getElementById('premium-card').textContent = premiumCard.name.split(' ')[0];
+        document.getElementById('popular-card').textContent = popularCard.name.split(' ')[0];
+
+        // Responsive resize
+        window.addEventListener('resize', () => {
+            const newWidth = document.getElementById('chart').offsetWidth;
+            const chartWidth = Math.min(newWidth, 900);
+            d3.select("#chart svg")
+                .attr("width", chartWidth);
+        });
+    </script>
+</body>
+</html>

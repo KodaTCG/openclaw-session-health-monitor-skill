@@ -1,0 +1,27 @@
+{
+  "last_check": "2026-02-12T20:18:02.572911",
+  "status": {
+    "target": {
+      "name": "Target",
+      "in_window": false,
+      "window_name": "outside_window",
+      "interval_seconds": 600,
+      "intensity": "NORMAL \ud83d\udca4"
+    },
+    "walmart": {
+      "name": "Walmart",
+      "in_window": true,
+      "window_name": "evening",
+      "interval_seconds": 120,
+      "intensity": "HIGH \ud83d\udd25"
+    },
+    "pokemoncenter": {
+      "name": "Pok\u00e9mon Center",
+      "in_window": false,
+      "window_name": "outside_window",
+      "interval_seconds": 600,
+      "intensity": "NORMAL \ud83d\udca4"
+    }
+  },
+  "alerts_found": 0
+}
