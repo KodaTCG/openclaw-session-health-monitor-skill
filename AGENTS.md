@@ -45,6 +45,32 @@ Capture what matters. Decisions, context, things to remember. Skip the secrets u
 - When you make a mistake → document it so future-you doesn't repeat it
 - **Text > Brain** 📝
 
+### 🔄 Session Compression - Prevent Token Overflow
+
+**Problem:** Sessions have a 200K token limit. When you hit it, the session breaks (413 errors).
+
+**Solution:** Proactive compression before the cap.
+
+**Workflow:**
+1. **Monitor tokens** (check system warnings or `session_status`)
+2. **At 75% (150K tokens):**
+   - Summarize recent work into `memory/YYYY-MM-DD.md`
+   - Use template: `scripts/session-summary-template.md`
+   - Commit: `/home/profeeder/.openclaw/workspace/scripts/memory-checkpoint.sh`
+   - Alert Pro: "Session at 75% — summarized, ready for reset when convenient"
+3. **At 90% (180K tokens):**
+   - 🔴 CRITICAL: Alert Pro immediately
+   - Emergency summary to memory
+   - Push to GitHub
+   - Prepare for forced reset
+
+**Git Backup:**
+- Workspace auto-backed up to: `https://github.com/KodaTCG/openclaw-workspace`
+- Run checkpoint script after major work: `scripts/memory-checkpoint.sh`
+- All memory files version-controlled — corruption protection
+
+**HEARTBEAT.md includes token checks** — runs automatically 2-3x per day.
+
 ## Safety
 
 - Don't exfiltrate private data. Ever.
