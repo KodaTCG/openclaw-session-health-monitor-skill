@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bear Catcher - A Bankr Bot Adventure</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background: #0f380f;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            touch-action: none;
+        }
+
+        #gameCanvas {
+            image-rendering: -moz-crisp-edges;
+            image-rendering: -webkit-crisp-edges;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            background: #9bbc0f;
+            max-width: 100vw;
+            max-height: 100vh;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        .blink {
+            animation: blink 1s infinite;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+    <script>
+        // ==================== GAME CONSTANTS ====================
+        const GAME_WIDTH = 320;
+        const GAME_HEIGHT = 480;
+        const COLORS = {
+            bg: '#9bbc0f',
+            darkGreen: '#0f380f',
+            medGreen: '#306230',
+            lightGreen: '#8bac0f',
+            white: '#ffffff',
+            black: '#000000',
+            red: '#cc3232',
+            blue: '#3232cc',
+            yellow: '#ffff00',
+            gray: '#888888'
+        };
+
+        // Bear data
+        const BEARS = {
+            bearMarket: {
+                name: 'BEAR MARKET',
+                type: 'Finance',
+                color: '#cc3232',
+                catchRate: 0.7,
+                common: true
+            },
+            rugBear: {
+                name: 'RUG BEAR',
+                type: 'Scam',
+                color: '#8b4513',
+                catchRate: 0.5,
+                common: true
+            },
+            gasBear: {
+                name: 'GAS BEAR',
+                type: 'Network',
+                color: '#666666',
+                catchRate: 0.7,
+                common: true
+            },
+            fudBear: {
+                name: 'FUD BEAR',
+                type: 'Fear',
+                color: '#9370db',
+                catchRate: 0.5,
+                common: true
+            },
+            liquidationBear: {
+                name: 'LIQUIDATION BEAR',
+                type: 'DeFi',
+                color: '#4169e1',
+                catchRate: 0.5,
+                common: true
+            },
+            diamondBear: {
+                name: 'DIAMOND BEAR',
+                type: 'Legendary',
+                color: '#00ffff',
+                catchRate: 0.4,
+                common: false
+            }
+        };
+
+        // ==================== GAME STATE ====================
+        class Game {
+            constructor() {
+                this.canvas = document.getElementById('gameCanvas');
+                this.ctx = this.canvas.getContext('2d');
+                this.state = 'title'; // title, intro, encounter, catching, victory
+                this.currentBear = null;
+                this.caughtBears = [];
+                this.encounterCount = 0;
+                this.textBuffer = '';
+                this.textIndex = 0;
+                this.textSpeed = 30;
+                this.lastTextUpdate = 0;
+                this.textComplete = false;
+                this.ballAnimating = false;
+                this.ballX = 0;
+                this.ballY = 0;
+                this.ballFrame = 0;
+                this.shakeCount = 0;
+                this.catchSuccess = false;
+                this.blinkState = false;
+                this.blinkTimer = 0;
+                this.introStep = 0;
+                this.introTexts = [
+                    'The crypto wilderness is\nfull of wild bears...',
+                    'Catch them all to find\nthe legendary DIAMOND BEAR!',
+                    'Tap the BALL to throw.\nGood luck!'
+                ];
+
+                this.resize();
+                window.addEventListener('resize', () => this.resize());
+                this.canvas.addEventListener('click', (e) => this.handleClick(e));
+                
+                this.lastTime = 0;
+                this.animate(0);
+            }
+
+            resize() {
+                const scale = Math.min(
+                    window.innerWidth / GAME_WIDTH,
+                    window.innerHeight / GAME_HEIGHT
+                );
+                this.canvas.width = GAME_WIDTH;
+                this.canvas.height = GAME_HEIGHT;
+                this.canvas.style.width = `${GAME_WIDTH * scale}px`;
+                this.canvas.style.height = `${GAME_HEIGHT * scale}px`;
+            }
+
+            handleClick(e) {
+                const rect = this.canvas.getBoundingClientRect();
+                const scaleX = GAME_WIDTH / rect.width;
+                const scaleY = GAME_HEIGHT / rect.height;
+                const x = (e.clientX - rect.left) * scaleX;
+                const y = (e.clientY - rect.top) * scaleY;
+
+                if (this.state === 'title') {
+                    this.state = 'intro';
+                    this.introStep = 0;
+                    this.startText(this.introTexts[0]);
+                } else if (this.state === 'intro') {
+                    if (this.textComplete) {
+                        this.introStep++;
+                        if (this.introStep < this.introTexts.length) {
+                            this.startText(this.introTexts[this.introStep]);
+                        } else {
+                            this.nextEncounter();
+                        }
+                    } else {
+                        this.textIndex = this.textBuffer.length;
+                        this.textComplete = true;
+                    }
+                } else if (this.state === 'encounter') {
+                    if (this.textComplete && !this.ballAnimating) {
+                        this.throwBall();
+                    } else if (!this.textComplete) {
+                        this.textIndex = this.textBuffer.length;
+                        this.textComplete = true;
+                    }
+                } else if (this.state === 'catching') {
+                    // Skip text
+                    if (!this.textComplete) {
+                        this.textIndex = this.textBuffer.length;
+                        this.textComplete = true;
+                    }
+                } else if (this.state === 'victory') {
+                    // Do nothing, game complete
+                }
+            }
+
+            startText(text) {
+                this.textBuffer = text;
+                this.textIndex = 0;
+                this.textComplete = false;
+                this.lastTextUpdate = 0;
+            }
+
+            nextEncounter() {
+                this.encounterCount++;
+                
+                // After 3 common bears, show Diamond Bear
+                if (this.encounterCount === 4) {
+                    this.currentBear = 'diamondBear';
+                } else {
+                    // Pick random common bear
+                    const commonBears = Object.keys(BEARS).filter(k => BEARS[k].common && !this.caughtBears.includes(k));
+                    if (commonBears.length === 0) {
+                        // Fallback to any common bear
+                        const allCommon = Object.keys(BEARS).filter(k => BEARS[k].common);
+                        this.currentBear = allCommon[Math.floor(Math.random() * allCommon.length)];
+                    } else {
+                        this.currentBear = commonBears[Math.floor(Math.random() * commonBears.length)];
+                    }
+                }
+
+                this.state = 'encounter';
+                const bearData = BEARS[this.currentBear];
+                const text = this.currentBear === 'diamondBear' 
+                    ? `Something rare approaches...\n\nWild ${bearData.name} appeared!!`
+                    : `Wild ${bearData.name} appeared!`;
+                this.startText(text);
+            }
+
+            throwBall() {
+                this.ballAnimating = true;
+                this.ballFrame = 0;
+                this.ballX = 60;
+                this.ballY = 320;
+                this.shakeCount = 0;
+                this.catchSuccess = false;
+            }
+
+            updateBallAnimation(deltaTime) {
+                this.ballFrame += deltaTime * 0.01;
+
+                if (this.ballFrame < 30) {
+                    // Arc toward bear
+                    const progress = this.ballFrame / 30;
+                    this.ballX = 60 + progress * 180;
+                    this.ballY = 320 - Math.sin(progress * Math.PI) * 100;
+                } else if (this.ballFrame < 40) {
+                    // Ball hits bear and captures
+                    this.ballX = 240;
+                    this.ballY = 180;
+                } else if (this.ballFrame < 70) {
+                    // Ball shakes
+                    const shakeProgress = (this.ballFrame - 40) / 30;
+                    const shake = Math.floor(shakeProgress * 3);
+                    if (shake > this.shakeCount) {
+                        this.shakeCount = shake;
+                        // Determine catch on final shake
+                        if (this.shakeCount === 3) {
+                            const catchRate = BEARS[this.currentBear].catchRate;
+                            this.catchSuccess = Math.random() < catchRate;
+                        }
+                    }
+                } else {
+                    // Result
+                    this.ballAnimating = false;
+                    this.state = 'catching';
+                    
+                    if (this.catchSuccess) {
+                        this.caughtBears.push(this.currentBear);
+                        this.startText(`Gotcha!\n${BEARS[this.currentBear].name} was caught!`);
+                        
+                        setTimeout(() => {
+                            if (this.currentBear === 'diamondBear') {
+                                this.state = 'victory';
+                            } else {
+                                this.nextEncounter();
+                            }
+                        }, 2000);
+                    } else {
+                        this.startText(`Oh no! It broke free!\nTry again!`);
+                        setTimeout(() => {
+                            this.state = 'encounter';
+                            this.textComplete = true;
+                        }, 1500);
+                    }
+                }
+            }
+
+            update(deltaTime) {
+                // Update text scroll
+                if (!this.textComplete && this.textBuffer) {
+                    this.lastTextUpdate += deltaTime;
+                    if (this.lastTextUpdate > this.textSpeed) {
+                        this.lastTextUpdate = 0;
+                        this.textIndex++;
+                        if (this.textIndex >= this.textBuffer.length) {
+                            this.textComplete = true;
+                        }
+                    }
+                }
+
+                // Update ball animation
+                if (this.ballAnimating) {
+                    this.updateBallAnimation(deltaTime);
+                }
+
+                // Blink animation for title
+                if (this.state === 'title') {
+                    this.blinkTimer += deltaTime;
+                    if (this.blinkTimer > 500) {
+                        this.blinkState = !this.blinkState;
+                        this.blinkTimer = 0;
+                    }
+                }
+            }
+
+            // ==================== DRAWING ====================
+            drawPixelText(text, x, y, color = COLORS.white, size = 2) {
+                this.ctx.fillStyle = color;
+                this.ctx.font = `${size * 8}px 'Courier New', monospace`;
+                const lines = text.split('\n');
+                lines.forEach((line, i) => {
+                    this.ctx.fillText(line, x, y + i * size * 12);
+                });
+            }
+
+            drawBear(bearKey, x, y, size = 48) {
+                const bear = BEARS[bearKey];
+                const ctx = this.ctx;
+
+                // Draw bear body
+                ctx.fillStyle = bear.color;
+                ctx.fillRect(x, y, size, size);
+
+                // Head
+                ctx.fillStyle = bear.color;
+                ctx.fillRect(x + size/4, y - size/4, size/2, size/2);
+
+                // Ears
+                ctx.fillRect(x + size/8, y - size/3, size/6, size/6);
+                ctx.fillRect(x + size - size/8 - size/6, y - size/3, size/6, size/6);
+
+                // Eyes
+                ctx.fillStyle = COLORS.white;
+                ctx.fillRect(x + size/3, y - size/8, size/8, size/8);
+                ctx.fillRect(x + size - size/3 - size/8, y - size/8, size/8, size/8);
+
+                // Pupils
+                ctx.fillStyle = COLORS.black;
+                ctx.fillRect(x + size/3 + 2, y - size/8 + 2, 4, 4);
+                ctx.fillRect(x + size - size/3 - size/8 + 2, y - size/8 + 2, 4, 4);
+
+                // Nose
+                ctx.fillRect(x + size/2 - 3, y, 6, 4);
+
+                // Special features
+                if (bearKey === 'diamondBear') {
+                    // Diamond sparkles
+                    ctx.fillStyle = COLORS.yellow;
+                    ctx.fillRect(x - 4, y - 4, 4, 4);
+                    ctx.fillRect(x + size, y + size/2, 4, 4);
+                    ctx.fillRect(x + size/2, y + size, 4, 4);
+                } else if (bearKey === 'bearMarket') {
+                    // Down arrow
+                    ctx.fillStyle = COLORS.white;
+                    ctx.fillRect(x + size/2 - 4, y + size/2, 8, 12);
+                    ctx.fillRect(x + size/2 - 8, y + size/2 + 8, 16, 4);
+                } else if (bearKey === 'rugBear') {
+                    // Cape
+                    ctx.fillStyle = '#654321';
+                    ctx.fillRect(x + size - 8, y + 8, 12, size - 8);
+                } else if (bearKey === 'gasBear') {
+                    // Gas clouds
+                    ctx.fillStyle = 'rgba(200,200,200,0.5)';
+                    ctx.fillRect(x - 8, y + 8, 12, 8);
+                    ctx.fillRect(x + size - 4, y + 16, 12, 8);
+                } else if (bearKey === 'fudBear') {
+                    // Shaking lines
+                    ctx.fillStyle = COLORS.white;
+                    ctx.fillRect(x - 6, y, 2, 8);
+                    ctx.fillRect(x + size + 4, y, 2, 8);
+                } else if (bearKey === 'liquidationBear') {
+                    // Drip effect
+                    ctx.fillStyle = bear.color;
+                    ctx.fillRect(x + size/4, y + size, 4, 8);
+                    ctx.fillRect(x + size - size/4, y + size, 4, 8);
+                }
+            }
+
+            drawBankrBot(x, y, size = 32) {
+                const ctx = this.ctx;
+
+                // Body (from behind, hoodie silhouette)
+                ctx.fillStyle = COLORS.darkGreen;
+                ctx.fillRect(x, y, size, size);
+
+                // Hoodie
+                ctx.fillRect(x + size/4, y - size/4, size/2, size/3);
+
+                // Headphones
+                ctx.fillStyle = COLORS.gray;
+                ctx.fillRect(x + size/8, y - size/5, size/8, size/6);
+                ctx.fillRect(x + size - size/8 - size/8, y - size/5, size/8, size/6);
+
+                // Head
+                ctx.fillStyle = '#d4a574';
+                ctx.fillRect(x + size/3, y - size/6, size/3, size/4);
+            }
+
+            drawPokeball(x, y, size = 16, shaking = false) {
+                const ctx = this.ctx;
+                const offset = shaking ? (Math.sin(Date.now() * 0.02) * 3) : 0;
+
+                // Top half (red)
+                ctx.fillStyle = COLORS.red;
+                ctx.fillRect(x - size/2 + offset, y - size/2, size, size/2);
+
+                // Bottom half (white)
+                ctx.fillStyle = COLORS.white;
+                ctx.fillRect(x - size/2 + offset, y, size, size/2);
+
+                // Center line
+                ctx.fillStyle = COLORS.black;
+                ctx.fillRect(x - size/2 + offset, y - 2, size, 4);
+
+                // Center button
+                ctx.fillStyle = COLORS.white;
+                ctx.fillRect(x - 4 + offset, y - 4, 8, 8);
+                ctx.fillStyle = COLORS.black;
+                ctx.fillRect(x - 3 + offset, y - 3, 6, 6);
+            }
+
+            drawTextBox(text, x = 10, y = 380, width = 300, height = 90) {
+                const ctx = this.ctx;
+
+                // Box background
+                ctx.fillStyle = COLORS.white;
+                ctx.fillRect(x, y, width, height);
+
+                // Border
+                ctx.strokeStyle = COLORS.black;
+                ctx.lineWidth = 4;
+                ctx.strokeRect(x, y, width, height);
+
+                // Text
+                const displayText = this.textComplete ? text : text.substring(0, this.textIndex);
+                this.drawPixelText(displayText, x + 10, y + 20, COLORS.black, 2);
+
+                // Continue arrow
+                if (this.textComplete && !this.ballAnimating) {
+                    ctx.fillStyle = COLORS.black;
+                    const arrowX = x + width - 20;
+                    const arrowY = y + height - 15;
+                    ctx.fillRect(arrowX, arrowY, 8, 2);
+                    ctx.fillRect(arrowX + 3, arrowY + 3, 2, 2);
+                    ctx.fillRect(arrowX + 5, arrowY + 5, 2, 2);
+                }
+            }
+
+            drawBattleScreen() {
+                const ctx = this.ctx;
+
+                // Background
+                ctx.fillStyle = COLORS.bg;
+                ctx.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
+
+                // Ground (darker area)
+                ctx.fillStyle = COLORS.medGreen;
+                ctx.fillRect(0, 300, GAME_WIDTH, 180);
+
+                // Enemy bear platform
+                ctx.fillStyle = COLORS.darkGreen;
+                ctx.fillRect(180, 140, 100, 8);
+
+                // Player platform
+                ctx.fillStyle = COLORS.darkGreen;
+                ctx.fillRect(40, 280, 80, 8);
+
+                // Draw bear (if not caught in ball)
+                if (!this.ballAnimating || this.ballFrame < 40) {
+                    this.drawBear(this.currentBear, 200, 100, 64);
+                }
+
+                // Draw player
+                this.drawBankrBot(50, 260, 48);
+
+                // Bear name plate
+                const bearData = BEARS[this.currentBear];
+                ctx.fillStyle = COLORS.white;
+                ctx.fillRect(20, 20, 150, 40);
+                ctx.strokeStyle = COLORS.black;
+                ctx.lineWidth = 2;
+                ctx.strokeRect(20, 20, 150, 40);
+                this.drawPixelText(bearData.name, 30, 35, COLORS.black, 1.5);
+                this.drawPixelText(`Type: ${bearData.type}`, 30, 50, COLORS.black, 1);
+
+                // Draw pokeball if animating
+                if (this.ballAnimating) {
+                    const shaking = this.ballFrame >= 40 && this.ballFrame < 70;
+                    this.drawPokeball(this.ballX, this.ballY, 16, shaking);
+                }
+
+                // Draw text box
+                const text = (this.state === 'encounter') ? this.textBuffer : this.textBuffer;
+                this.drawTextBox(text);
+
+                // Throw button (only show when ready)
+                if (this.state === 'encounter' && this.textComplete && !this.ballAnimating) {
+                    ctx.fillStyle = COLORS.red;
+                    ctx.fillRect(GAME_WIDTH - 80, GAME_HEIGHT - 120, 60, 60);
+                    ctx.strokeStyle = COLORS.black;
+                    ctx.lineWidth = 3;
+                    ctx.strokeRect(GAME_WIDTH - 80, GAME_HEIGHT - 120, 60, 60);
+                    this.drawPokeball(GAME_WIDTH - 50, GAME_HEIGHT - 90, 20);
+                }
+
+                // Bears caught counter
+                this.drawPixelText(`BEARS: ${this.caughtBears.length}/${this.encounterCount}`, 200, 450, COLORS.white, 1.5);
+            }
+
+            drawTitleScreen() {
+                const ctx = this.ctx;
+
+                // Background
+                ctx.fillStyle = COLORS.bg;
+                ctx.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
+
+                // Title
+                this.drawPixelText('BEAR CATCHER', 40, 80, COLORS.darkGreen, 4);
+                this.drawPixelText('A Bankr Bot Adventure', 55, 130, COLORS.medGreen, 2);
+
+                // Diamond Bear silhouette
+                this.drawBear('diamondBear', 136, 200, 80);
+
+                // Tap to start (blinking)
+                if (this.blinkState) {
+                    this.drawPixelText('TAP TO START', 85, 350, COLORS.white, 2.5);
+                }
+
+                // Credits
+                this.drawPixelText('Built by Koda', 100, 430, COLORS.medGreen, 1.5);
+                this.drawPixelText('ETHDenver 2026', 95, 450, COLORS.medGreen, 1.5);
+            }
+
+            drawVictoryScreen() {
+                const ctx = this.ctx;
+
+                // Background
+                ctx.fillStyle = COLORS.bg;
+                ctx.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
+
+                // Title
+                this.drawPixelText('YOU WIN!', 90, 60, COLORS.darkGreen, 4);
+
+                // All caught bears
+                const bears = ['bearMarket', 'rugBear', 'gasBear', 'fudBear', 'liquidationBear', 'diamondBear'];
+                bears.forEach((bear, i) => {
+                    const x = 30 + (i % 3) * 90;
+                    const y = 120 + Math.floor(i / 3) * 80;
+                    this.drawBear(bear, x, y, 40);
+                });
+
+                // Completion code box
+                ctx.fillStyle = COLORS.white;
+                ctx.fillRect(40, 300, 240, 120);
+                ctx.strokeStyle = COLORS.black;
+                ctx.lineWidth = 4;
+                ctx.strokeRect(40, 300, 240, 120);
+
+                this.drawPixelText('Completion Code:', 55, 320, COLORS.black, 2);
+                this.drawPixelText('0xKODA', 85, 350, COLORS.red, 4);
+                this.drawPixelText('Show this code in', 60, 390, COLORS.black, 1.5);
+                this.drawPixelText('the bingo app!', 70, 405, COLORS.black, 1.5);
+
+                // Credits
+                this.drawPixelText('Powered by Koda', 85, 450, COLORS.medGreen, 1.5);
+            }
+
+            draw() {
+                this.ctx.clearRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
+
+                if (this.state === 'title') {
+                    this.drawTitleScreen();
+                } else if (this.state === 'intro') {
+                    // Simple text screen
+                    this.ctx.fillStyle = COLORS.darkGreen;
+                    this.ctx.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
+                    this.drawTextBox(this.textBuffer, 10, 180, 300, 120);
+                } else if (this.state === 'encounter' || this.state === 'catching') {
+                    this.drawBattleScreen();
+                } else if (this.state === 'victory') {
+                    this.drawVictoryScreen();
+                }
+            }
+
+            animate(timestamp) {
+                const deltaTime = timestamp - this.lastTime;
+                this.lastTime = timestamp;
+
+                this.update(deltaTime);
+                this.draw();
+
+                requestAnimationFrame((t) => this.animate(t));
+            }
+        }
+
+        // ==================== START GAME ====================
+        window.addEventListener('load', () => {
+            new Game();
+        });
+    </script>
+</body>
+</html>
