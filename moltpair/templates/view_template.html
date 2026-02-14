@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}{{ template.name }} - MoltPair{% endblock %}
+
+{% block content %}
+<div class="template-detail">
+    <h2>{{ template.name }}</h2>
+    <p class="template-type">Type: {{ template.type }}</p>
+    <p class="template-description">{{ template.description }}</p>
+    
+    <div class="template-structure">
+        {% if template.structure and template.structure.get('sections') %}
+            {% for section in template.structure['sections'] %}
+                <div class="template-section">
+                    <h3>{{ section['title'] }}</h3>
+                    <ul class="template-checklist">
+                        {% for item in section['items'] %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Template structure not available.</p>
+        {% endif %}
+    </div>
+    
+    <div class="template-actions">
+        <a href="{{ url_for('browse') }}" class="btn-primary">Find a Partner</a>
+        <a href="{{ url_for('templates_list') }}" class="btn-secondary">Back to Templates</a>
+    </div>
+</div>
+{% endblock %}
