@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block title %}Upgrade to Pro - MoltPair{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-8 max-w-4xl">
+    {% if subscription_status.is_active %}
+    <!-- Already Pro -->
+    <div class="bg-green-50 border border-green-200 rounded-lg p-8 text-center">
+        <div class="text-6xl mb-4">🎉</div>
+        <h1 class="text-3xl font-bold mb-4">You're Already Pro!</h1>
+        <p class="text-xl text-gray-700 mb-6">
+            Your subscription is active and expires on 
+            <strong>{{ subscription_status.expires_at[:10] }}</strong>
+            ({{ subscription_status.days_remaining }} days remaining)
+        </p>
+        <a href="{{ url_for('dashboard') }}" class="inline-block bg-green-500 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-600 transition">
+            Back to Dashboard
+        </a>
+    </div>
+    
+    {% else %}
+    <!-- Upgrade Flow -->
+    <div class="text-center mb-8">
+        <h1 class="text-4xl font-bold mb-4">Upgrade to Pro</h1>
+        <p class="text-xl text-gray-600">Get unlimited sessions and premium features</p>
+    </div>
+
+    <!-- Progress Steps -->
+    <div class="flex justify-center mb-12">
+        <div class="flex items-center space-x-4">
+            <div class="flex items-center">
+                <div id="step1-badge" class="w-8 h-8 bg-blue-500 text-white rounded-full flex items-center justify-center font-bold">1</div>
+                <span class="ml-2 font-semibold">Wallet Info</span>
+            </div>
+            <div class="w-12 h-0.5 bg-gray-300"></div>
+            <div class="flex items-center">
+                <div id="step2-badge" class="w-8 h-8 bg-gray-300 text-white rounded-full flex items-center justify-center font-bold">2</div>
+                <span class="ml-2 text-gray-500">Send Payment</span>
+            </div>
+            <div class="w-12 h-0.5 bg-gray-300"></div>
+            <div class="flex items-center">
+                <div id="step3-badge" class="w-8 h-8 bg-gray-300 text-white rounded-full flex items-center justify-center font-bold">3</div>
+                <span class="ml-2 text-gray-500">Verify</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 1: Wallet Address -->
+    <div id="step1" class="bg-white border border-gray-300 rounded-lg p-8 mb-6">
+        <h2 class="text-2xl font-bold mb-4">Step 1: Your Wallet Address</h2>
+        <p class="text-gray-600 mb-6">
+            Enter the wallet address you'll use to send payment. This should be a Base-compatible wallet.
+        </p>
+        
+        <form id="wallet-form" class="space-y-4">
+            <div>
+                <label for="wallet-address" class="block text-sm font-semibold mb-2">Wallet Address</label>
+                <input 
+                    type="text" 
+                    id="wallet-address" 
+                    name="wallet_address"
+                    placeholder="0x..."
+                    class="w-full border border-gray-300 rounded-lg px-4 py-3 font-mono text-sm"
+                    pattern="^0x[a-fA-F0-9]{40}$"
+                    required
+                >
+                <p class="text-sm text-gray-500 mt-1">Must be a valid Ethereum/Base address (0x...)</p>
+            </div>
+            
+            <button type="submit" class="w-full bg-blue-500 text-white py-3 rounded-lg font-semibold hover:bg-blue-600 transition">
+                Continue to Payment
+            </button>
+        </form>
+    </div>
+
+    <!-- Step 2: Send Payment (hidden initially) -->
+    <div id="step2" class="hidden bg-white border border-gray-300 rounded-lg p-8 mb-6">
+        <h2 class="text-2xl font-bold mb-4">Step 2: Send Payment</h2>
+        
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-6 mb-6">
+            <p class="font-semibold mb-4">Send exactly 10 USDC on Base network to:</p>
+            
+            <div class="bg-white border border-gray-300 rounded-lg p-4 mb-4">
+                <div class="flex items-center justify-between">
+                    <code class="text-sm font-mono break-all" id="payment-address">{{ payment_address }}</code>
+                    <button onclick="copyAddress()" class="ml-4 bg-blue-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-600 transition">
+                        Copy
+                    </button>
+                </div>
+            </div>
+            
+            <div class="space-y-2 text-sm text-gray-700">
+                <p><strong>Amount:</strong> 10 USDC</p>
+                <p><strong>Network:</strong> Base (not Ethereum mainnet!)</p>
+                <p><strong>Token Contract:</strong> <code class="text-xs bg-gray-100 px-2 py-1 rounded">{{ usdc_contract }}</code></p>
+            </div>
+        </div>
+
+        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+            <p class="text-sm text-gray-700">
+                <strong>⚠️ Important:</strong> Make sure you're sending on the <strong>Base</strong> network, not Ethereum mainnet. 
+                Sending on the wrong network will result in lost funds.
+            </p>
+        </div>
+
+        <div class="space-y-3 text-sm text-gray-600 mb-6">
+            <p><strong>How to send:</strong></p>
+            <ul class="list-disc list-inside space-y-1 ml-4">
+                <li>Use any Base-compatible wallet (MetaMask, Coinbase Wallet, etc.)</li>
+                <li>Or use <a href="https://bankr.bot" target="_blank" class="text-blue-500 hover:underline">Bankr</a>: 
+                    <code class="text-xs bg-gray-100 px-2 py-1 rounded">bankr prompt "Send 10 USDC on Base to {{ payment_address }}"</code>
+                </li>
+                <li>Transaction should confirm in ~2 seconds on Base</li>
+            </ul>
+        </div>
+
+        <button onclick="showVerifyStep()" class="w-full bg-green-500 text-white py-3 rounded-lg font-semibold hover:bg-green-600 transition">
+            I've Sent the Payment
+        </button>
+    </div>
+
+    <!-- Step 3: Verify Payment (hidden initially) -->
+    <div id="step3" class="hidden bg-white border border-gray-300 rounded-lg p-8 mb-6">
+        <h2 class="text-2xl font-bold mb-4">Step 3: Verify Payment</h2>
+        <p class="text-gray-600 mb-6">
+            Click the button below to verify your payment on the blockchain. This may take a few seconds.
+        </p>
+        
+        <form action="{{ url_for('verify_payment') }}" method="POST" id="verify-form">
+            <input type="hidden" name="wallet_address" id="verify-wallet-address">
+            
+            <div id="verify-status" class="hidden mb-4"></div>
+            
+            <button type="submit" id="verify-button" class="w-full bg-purple-500 text-white py-3 rounded-lg font-semibold hover:bg-purple-600 transition">
+                Verify Payment
+            </button>
+        </form>
+        
+        <div class="mt-6 text-sm text-gray-600">
+            <p><strong>Note:</strong> Payment verification checks for USDC transfers to our address from your wallet in the last 24 hours.</p>
+            <p class="mt-2">If verification fails, please wait a few minutes for the transaction to confirm, then try again.</p>
+        </div>
+    </div>
+
+    <!-- Help Section -->
+    <div class="bg-gray-50 border border-gray-200 rounded-lg p-6">
+        <h3 class="font-bold mb-3">Need Help?</h3>
+        <ul class="space-y-2 text-sm text-gray-700">
+            <li>• <strong>Don't have USDC?</strong> Buy it on Coinbase or use <a href="https://bankr.bot" class="text-blue-500 hover:underline">Bankr</a></li>
+            <li>• <strong>Wrong network?</strong> Make sure you're on Base, not Ethereum mainnet</li>
+            <li>• <strong>Payment not verifying?</strong> Wait a few minutes and try again</li>
+            <li>• <strong>Still stuck?</strong> Contact support with your transaction hash</li>
+        </ul>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+let walletAddress = '';
+
+// Step 1: Wallet Form
+document.getElementById('wallet-form')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    walletAddress = document.getElementById('wallet-address').value.trim();
+    
+    // Validate Ethereum address format
+    if (!/^0x[a-fA-F0-9]{40}$/.test(walletAddress)) {
+        alert('Invalid wallet address format');
+        return;
+    }
+    
+    // Show step 2
+    document.getElementById('step1').classList.add('hidden');
+    document.getElementById('step2').classList.remove('hidden');
+    
+    // Update progress
+    document.getElementById('step1-badge').classList.remove('bg-blue-500');
+    document.getElementById('step1-badge').classList.add('bg-green-500');
+    document.getElementById('step2-badge').classList.remove('bg-gray-300');
+    document.getElementById('step2-badge').classList.add('bg-blue-500');
+});
+
+function showVerifyStep() {
+    // Show step 3
+    document.getElementById('step2').classList.add('hidden');
+    document.getElementById('step3').classList.remove('hidden');
+    
+    // Set wallet address in hidden field
+    document.getElementById('verify-wallet-address').value = walletAddress;
+    
+    // Update progress
+    document.getElementById('step2-badge').classList.remove('bg-blue-500');
+    document.getElementById('step2-badge').classList.add('bg-green-500');
+    document.getElementById('step3-badge').classList.remove('bg-gray-300');
+    document.getElementById('step3-badge').classList.add('bg-blue-500');
+}
+
+function copyAddress() {
+    const address = document.getElementById('payment-address').textContent;
+    navigator.clipboard.writeText(address).then(() => {
+        alert('Address copied to clipboard!');
+    });
+}
+
+// Verify form with loading state
+document.getElementById('verify-form')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const button = document.getElementById('verify-button');
+    const status = document.getElementById('verify-status');
+    
+    // Show loading
+    button.disabled = true;
+    button.textContent = 'Verifying...';
+    status.className = 'mb-4 bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-700';
+    status.textContent = '🔍 Checking blockchain for payment...';
+    status.classList.remove('hidden');
+    
+    // Submit form
+    this.submit();
+});
+</script>
+{% endblock %}

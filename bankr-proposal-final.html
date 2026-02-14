@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growth & Community Operations Proposal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #0d1117;
+            --bg-card: #161b22;
+            --bg-card-elevated: #1a1f2b;
+            --border-subtle: #2a2f3a;
+            --border-default: #30363d;
+            --text-primary: #ffffff;
+            --text-secondary: #8b949e;
+            --text-muted: #6e7681;
+            --accent-orange: #f0883e;
+            --accent-purple: #a371f7;
+            --accent-blue: #58a6ff;
+            --accent-gold: #d4a54a;
+            --accent-green: #3fb950;
+            --accent-cyan: #39d2c0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 40px 24px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 64px;
+            padding-bottom: 40px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-title {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .header-subtitle {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 24px;
+        }
+
+        .header-accent {
+            width: 100%;
+            max-width: 600px;
+            height: 3px;
+            margin: 0 auto;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple), var(--accent-orange));
+            border-radius: 2px;
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: 56px;
+        }
+
+        .section-label {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 16px;
+        }
+
+        /* Team Section */
+        .team-names {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(1.5rem, 4vw, 2.25rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+        }
+
+        .team-description {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 800px;
+        }
+
+        /* Why Now Card */
+        .why-now-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 32px;
+        }
+
+        .why-now-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .why-now-item:last-child {
+            border-bottom: none;
+        }
+
+        .why-now-item:first-child {
+            padding-top: 0;
+        }
+
+        .why-now-bullet {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-blue);
+            flex-shrink: 0;
+            margin-top: 8px;
+        }
+
+        .why-now-text {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .why-now-orange {
+            color: var(--accent-orange);
+            font-weight: 600;
+        }
+
+        .why-now-green {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        .why-now-cyan {
+            color: var(--accent-cyan);
+            font-weight: 600;
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Cards */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+        }
+
+        .card-orange::before {
+            background-color: var(--accent-orange);
+        }
+
+        .card-purple::before {
+            background-color: var(--accent-purple);
+        }
+
+        .card-blue::before {
+            background-color: var(--accent-blue);
+        }
+
+        .card-gold::before {
+            background-color: var(--accent-gold);
+        }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .card-orange .card-title {
+            color: var(--accent-orange);
+        }
+
+        .card-purple .card-title {
+            color: var(--accent-purple);
+        }
+
+        .card-blue .card-title {
+            color: var(--accent-blue);
+        }
+
+        .card-gold .card-title {
+            color: var(--accent-gold);
+        }
+
+        .card-hours {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+
+        .card-tier {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 16px;
+        }
+
+        .card-orange .card-tier {
+            color: var(--accent-orange);
+        }
+
+        .card-purple .card-tier {
+            color: var(--accent-purple);
+        }
+
+        .card-gold .card-tier {
+            color: var(--accent-gold);
+        }
+
+        .card ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .card li {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            padding-left: 16px;
+            position: relative;
+            margin-bottom: 10px;
+        }
+
+        .card li:last-child {
+            margin-bottom: 0;
+        }
+
+        .card li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--text-muted);
+        }
+
+        .card-tagline {
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        /* Banner Card */
+        .banner-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-left: 3px solid var(--accent-cyan);
+            border-radius: 12px;
+            padding: 28px 32px;
+        }
+
+        .banner-label {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 8px;
+        }
+
+        .banner-text {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Terms List */
+        .terms-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .terms-list li {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.7;
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+        .terms-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .terms-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-purple);
+            font-size: 1.2rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- SECTION 1: HEADER -->
+        <header class="header">
+            <h1 class="header-title">Growth & Community Operations Proposal</h1>
+            <p class="header-subtitle">Prepared for Bankr · Q2 2026 · Confidential</p>
+            <div class="header-accent"></div>
+        </header>
+
+        <!-- SECTION 2: YOUR DEDICATED TEAM -->
+        <section class="section">
+            <p class="section-label">Your Dedicated Team</p>
+            <h2 class="team-names">Frenchie · Pro · Honz</h2>
+            <p class="team-description">We've been embedded with Bankr since early days. We know the product, the community, and the culture. The project has grown — this proposal formalizes our engagement so we can go all-in and help Bankr scale.</p>
+        </section>
+
+        <!-- SECTION 3: WHY NOW -->
+        <section class="section">
+            <p class="section-label">Why Now</p>
+            <div class="why-now-card">
+                <div class="why-now-item">
+                    <div class="why-now-bullet"></div>
+                    <p class="why-now-text"><span class="why-now-orange">490–555 hrs/mo</span> of work identified — that's 3–4 full-time people</p>
+                </div>
+                <div class="why-now-item">
+                    <div class="why-now-bullet"></div>
+                    <p class="why-now-text"><span class="why-now-green">Founders are stretched thin</span> — every hour on ops is an hour not on product & partnerships</p>
+                </div>
+                <div class="why-now-item">
+                    <div class="why-now-bullet"></div>
+                    <p class="why-now-text"><span class="why-now-cyan">We're already up to speed</span> — zero onboarding lag, immediate execution</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: SCOPE OVERVIEW -->
+        <section class="section">
+            <p class="section-label">Scope Overview</p>
+            <div class="card-grid">
+                <div class="card card-orange">
+                    <h3 class="card-title">SEO / Growth Content</h3>
+                    <p class="card-hours">195–265 hrs/mo</p>
+                    <ul>
+                        <li>Reddit & alternative socials</li>
+                        <li>Blog posts, AI forums, SEO writeups</li>
+                        <li>Thought leadership & long-form threads</li>
+                        <li>Video content & demo reels</li>
+                        <li>Dev creator partnerships</li>
+                        <li>Production management & reviews</li>
+                    </ul>
+                </div>
+                <div class="card card-purple">
+                    <h3 class="card-title">Discord Ops & Ticketing</h3>
+                    <p class="card-hours">270–310 hrs/mo</p>
+                    <ul>
+                        <li>Community management & engagement</li>
+                        <li>Ticketing support & triage</li>
+                        <li>AI Discord assistant setup & maintenance</li>
+                        <li>Token launch bot integration</li>
+                        <li>Channel structure & updates</li>
+                        <li>Security & scam prevention</li>
+                    </ul>
+                </div>
+                <div class="card card-blue">
+                    <h3 class="card-title">Web Security (Optional)</h3>
+                    <p class="card-hours">2 hrs/mo ongoing</p>
+                    <ul>
+                        <li>Initial firewall & infrastructure review</li>
+                        <li>Ongoing threat monitoring</li>
+                        <li>Monthly advisory check-ins</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: MONTHLY RETAINER -->
+        <section class="section">
+            <p class="section-label">Monthly Retainer</p>
+            <div class="card-grid">
+                <div class="card card-orange">
+                    <p class="card-tier">Core</p>
+                    <ul>
+                        <li>Full Discord ops (270–310 hrs/mo)</li>
+                        <li>Community management & ticketing</li>
+                        <li>Bot setup & ongoing maintenance</li>
+                        <li>Moderation & scam prevention</li>
+                    </ul>
+                    <p class="card-tagline">The engine that keeps Bankr's community running.</p>
+                </div>
+                <div class="card card-purple">
+                    <p class="card-tier">Growth</p>
+                    <ul>
+                        <li>Everything in Core</li>
+                        <li>Full SEO & content program</li>
+                        <li>Reddit, socials, thought leadership, video</li>
+                        <li>Dev creator series & partnerships</li>
+                    </ul>
+                    <p class="card-tagline">Accelerate awareness and user acquisition.</p>
+                </div>
+                <div class="card card-gold">
+                    <p class="card-tier">Full Scope</p>
+                    <ul>
+                        <li>Everything in Growth</li>
+                        <li>Web security review & ongoing advisory</li>
+                        <li>Micro-influencer pilot budget included</li>
+                        <li>Complete turnkey growth & ops</li>
+                    </ul>
+                    <p class="card-tagline">Maximum coverage — fully delegate growth & community.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: ONE-TIME SETUP & BUILDOUT -->
+        <section class="section">
+            <div class="banner-card">
+                <p class="banner-label">One-Time Setup & Buildout</p>
+                <p class="banner-text">Discord buildout, bot config, content systems, security audit</p>
+            </div>
+        </section>
+
+        <!-- SECTION 7: PROPOSED TERMS -->
+        <section class="section">
+            <p class="section-label">Proposed Terms</p>
+            <ul class="terms-list">
+                <li>3-month initial commitment with 90-day performance review</li>
+                <li>Monthly retainer, invoiced on the 1st, net-15 payment terms</li>
+                <li>Clear KPIs: Discord growth, response times, content cadence, engagement metrics</li>
+                <li>Monthly reporting with transparent deliverable tracking</li>
+                <li>Micro-influencer spend and any paid tools or ads billed separately at cost</li>
+            </ul>
+        </section>
+    </div>
+</body>
+</html>

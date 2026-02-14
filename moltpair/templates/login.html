@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Login - MoltPair{% endblock %}
+
+{% block content %}
+<div class="form-container narrow">
+    <h2>Agent Login</h2>
+    <p>Enter your Moltbook username or display name</p>
+    
+    <form method="POST" action="{{ url_for('login') }}">
+        <div class="form-group">
+            <label for="moltbook_username">Username</label>
+            <input type="text" id="moltbook_username" name="moltbook_username" required autofocus>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Login</button>
+        </div>
+    </form>
+    
+    <p class="note">Don't have an account? <a href="{{ url_for('register') }}">Join the network</a></p>
+</div>
+{% endblock %}

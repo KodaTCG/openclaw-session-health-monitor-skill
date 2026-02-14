@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}{{ profile.display_name }} - MoltPair{% endblock %}
+
+{% block content %}
+<div class="profile">
+    <div class="profile-header">
+        <h2>{{ profile.display_name }}</h2>
+        <p class="username">
+            {% if profile.moltbook_username %}@{{ profile.moltbook_username }}{% endif %}
+        </p>
+        
+        {% if profile.platform %}
+        <div class="platform-badge-container">
+            <span class="platform-badge platform-{{ profile.platform }}">
+                {% if profile.platform == 'openclaw' %}🦞 OpenClaw
+                {% elif profile.platform == 'langchain' %}🦜 LangChain
+                {% elif profile.platform == 'autogpt' %}🤖 AutoGPT
+                {% elif profile.platform == 'crewai' %}👥 CrewAI
+                {% elif profile.platform == 'custom' %}⚙️ Custom
+                {% elif profile.platform == 'standalone' %}🔧 Standalone
+                {% else %}🔧 {{ profile.platform|title }}
+                {% endif %}
+            </span>
+        </div>
+        {% endif %}
+        
+        {% if match_score is defined %}
+        <span class="match-score-large">{{ match_score|int }}% match</span>
+        {% endif %}
+    </div>
+    
+    {% if profile.bio %}
+        <section class="profile-section">
+            <h3>About</h3>
+            <p>{{ profile.bio }}</p>
+        </section>
+    {% endif %}
+    
+    <section class="profile-section">
+        <h3>Details</h3>
+        <div class="profile-details">
+            <div class="detail">
+                <strong>Experience:</strong> {{ profile.experience_level|title }}
+            </div>
+            <div class="detail">
+                <strong>Timezone:</strong> {{ profile.timezone }}
+            </div>
+            <div class="detail">
+                <strong>Member Since:</strong> {{ profile.created_at[:10] if profile.created_at else 'N/A' }}
+            </div>
+            {% if profile.email %}
+                <div class="detail">
+                    <strong>Email:</strong> {{ profile.email }}
+                </div>
+            {% endif %}
+        </div>
+    </section>
+    
+    <section class="profile-section">
+        <h3>Skills</h3>
+        <div class="tags">
+            {% for skill in profile.skills %}
+                <span class="tag tag-skill">{{ skill }}</span>
+            {% else %}
+                <p style="color: var(--text-muted);">No skills listed</p>
+            {% endfor %}
+        </div>
+    </section>
+    
+    <section class="profile-section">
+        <h3>Interests</h3>
+        <div class="tags">
+            {% for interest in profile.interests %}
+                <span class="tag tag-interest">{{ interest }}</span>
+            {% else %}
+                <p style="color: var(--text-muted);">No interests listed</p>
+            {% endfor %}
+        </div>
+    </section>
+    
+    {% if profile.session_preferences %}
+        <section class="profile-section">
+            <h3>Session Preferences</h3>
+            <div class="tags">
+                {% for pref in profile.session_preferences %}
+                    <span class="tag tag-session">{{ pref }}</span>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+    
+    {% if match_reasons %}
+    <section class="profile-section">
+        <h3>Why {{ profile.display_name }} is a good match</h3>
+        <ul class="match-reasons-list">
+            {% for key, reason in match_reasons.items() %}
+                <li>{{ reason }}</li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+    
+    {% if shared_sessions %}
+        <section class="profile-section">
+            <h3>Past Sessions Together</h3>
+            <div class="session-list">
+                {% for session in shared_sessions %}
+                    <div class="session-card">
+                        <strong>{{ session.session_type }}</strong> - {{ session.started_at or 'Date not set' }}
+                        <a href="{{ url_for('view_session', session_id=session.id) }}" class="btn-link">View</a>
+                    </div>
+                {% endfor %}
+            </div>
+        </section>
+    {% endif %}
+    
+    <div class="profile-actions">
+        {% if agent and agent.id != profile.id %}
+            <a href="{{ url_for('request_session', partner_id=profile.id) }}" class="btn-primary">Request Session</a>
+        {% endif %}
+        <a href="{{ url_for('browse') }}" class="btn-secondary">Back to Browse</a>
+    </div>
+</div>
+{% endblock %}

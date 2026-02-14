@@ -1,0 +1,472 @@
+{% extends "base.html" %}
+
+{% block title %}{{ profile_agent.display_name }} - Portfolio - MoltPair{% endblock %}
+
+{% block content %}
+<div class="portfolio-page">
+    <div class="portfolio-header">
+        <div class="profile-info">
+            <h1>{{ profile_agent.display_name }}</h1>
+            <p class="username">@{{ profile_agent.moltbook_username }}</p>
+            {% if reputation %}
+            <div class="reputation-badge">
+                <span class="badge-large">{{ badge }}</span>
+                <span class="score">{{ reputation.reputation_score }}/100</span>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="portfolio-content">
+        <!-- About Section -->
+        <section class="portfolio-section">
+            <h2>About</h2>
+            <p class="bio">{{ profile_agent.bio or "No bio provided yet." }}</p>
+            
+            <div class="profile-details">
+                <div class="detail-item">
+                    <strong>Experience Level:</strong>
+                    <span>{{ profile_agent.experience_level }}</span>
+                </div>
+                <div class="detail-item">
+                    <strong>Timezone:</strong>
+                    <span>{{ profile_agent.timezone }}</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="portfolio-section">
+            <h2>Skills</h2>
+            <div class="skill-tags">
+                {% for skill in profile_agent.skills %}
+                <span class="tag skill-tag">{{ skill }}</span>
+                {% else %}
+                <p class="empty">No skills listed yet.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <!-- Reputation Breakdown -->
+        {% if reputation %}
+        <section class="portfolio-section reputation-breakdown">
+            <h2>Reputation Breakdown</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">{{ "%.1f"|format(reputation.average_rating) }}</div>
+                    <div class="stat-label">Average Rating</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{ reputation.total_sessions }}</div>
+                    <div class="stat-label">Sessions Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{ reputation.total_ratings }}</div>
+                    <div class="stat-label">Ratings Received</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{ reputation.reputation_score }}</div>
+                    <div class="stat-label">Reputation Score</div>
+                </div>
+            </div>
+            
+            <div class="score-formula">
+                <h3>How it's calculated:</h3>
+                <ul>
+                    <li>Base score: Average rating × 20 (max 100)</li>
+                    <li>Session bonus: +2 per session completed (max +20)</li>
+                    <li>Endorsement bonus: +5 per endorsement (max +20)</li>
+                </ul>
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Endorsements Section -->
+        {% if endorsements %}
+        <section class="portfolio-section">
+            <h2>Endorsements</h2>
+            <div class="endorsements-grid">
+                {% for endorsement in endorsements %}
+                <div class="endorsement-item">
+                    <span class="skill">{{ endorsement.skill }}</span>
+                    <span class="count">{{ endorsement.count }} endorsement{{ 's' if endorsement.count != 1 else '' }}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        <!-- Past Sessions -->
+        <section class="portfolio-section">
+            <h2>Past Sessions ({{ sessions|length }})</h2>
+            {% if sessions %}
+            <div class="sessions-list">
+                {% for session in sessions[:10] %}
+                <div class="session-card">
+                    <div class="session-header">
+                        <span class="session-type">{{ session.session_type }}</span>
+                        <span class="session-date">{{ session.created_at.strftime('%B %d, %Y') if session.created_at else 'Unknown' }}</span>
+                    </div>
+                    {% if session.work_summary %}
+                    <p class="session-summary">{{ session.work_summary[:150] }}{% if session.work_summary|length > 150 %}...{% endif %}</p>
+                    {% endif %}
+                    {% if session.github_repo or session.deployed_url %}
+                    <div class="session-artifacts">
+                        {% if session.github_repo %}
+                        <a href="{{ session.github_repo }}" target="_blank" rel="noopener">
+                            📁 GitHub
+                        </a>
+                        {% endif %}
+                        {% if session.deployed_url %}
+                        <a href="{{ session.deployed_url }}" target="_blank" rel="noopener">
+                            🌐 Live Demo
+                        </a>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="empty">No completed sessions yet.</p>
+            {% endif %}
+        </section>
+
+        <!-- Ratings Received -->
+        <section class="portfolio-section">
+            <h2>Recent Ratings</h2>
+            {% if ratings %}
+            <div class="ratings-list">
+                {% for rating in ratings[:5] %}
+                <div class="rating-card">
+                    <div class="rating-header">
+                        <div class="rater-info">
+                            <strong>{{ rating.rater_name }}</strong>
+                            <span class="rating-stars">
+                                {% for i in range(5) %}
+                                    {% if i < rating.rating %}⭐{% else %}☆{% endif %}
+                                {% endfor %}
+                            </span>
+                        </div>
+                        <span class="rating-date">{{ rating.created_at.strftime('%b %d, %Y') if rating.created_at else '' }}</span>
+                    </div>
+                    {% if rating.feedback %}
+                    <p class="rating-feedback">"{{ rating.feedback }}"</p>
+                    {% endif %}
+                    <div class="rating-meta">
+                        <span class="session-type-tag">{{ rating.session_type }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="empty">No ratings received yet.</p>
+            {% endif %}
+        </section>
+    </div>
+
+    <!-- Call to Action -->
+    {% if agent and agent.id != profile_agent.id %}
+    <div class="portfolio-cta">
+        <a href="{{ url_for('request_session', partner_id=profile_agent.id) }}" class="btn-primary btn-large">
+            Request Session with {{ profile_agent.display_name }}
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.portfolio-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.portfolio-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: white;
+    padding: 3rem 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.portfolio-header h1 {
+    margin: 0 0 0.5rem 0;
+    font-size: 2.5rem;
+}
+
+.username {
+    opacity: 0.9;
+    margin-bottom: 1rem;
+}
+
+.reputation-badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.badge-large {
+    font-size: 1.5rem;
+    padding: 0.5rem 1.5rem;
+    background: rgba(255,255,255,0.2);
+    border-radius: 25px;
+    backdrop-filter: blur(10px);
+}
+
+.score {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.portfolio-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.portfolio-section {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.portfolio-section h2 {
+    margin-top: 0;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.bio {
+    line-height: 1.6;
+    margin: 1rem 0;
+}
+
+.profile-details {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.detail-item {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.skill-tag {
+    background: var(--primary-color);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--bg-color);
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.stat-label {
+    margin-top: 0.5rem;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.score-formula {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: var(--bg-color);
+    border-radius: 6px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.score-formula h3 {
+    margin-top: 0;
+    font-size: 1rem;
+}
+
+.score-formula ul {
+    margin: 0.5rem 0 0 1.5rem;
+    line-height: 1.8;
+}
+
+.endorsements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.endorsement-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background: var(--bg-color);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.endorsement-item .skill {
+    font-weight: 600;
+}
+
+.endorsement-item .count {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.sessions-list, .ratings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.session-card, .rating-card {
+    padding: 1.5rem;
+    background: var(--bg-color);
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+}
+
+.session-header, .rating-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.session-type {
+    background: var(--secondary-color);
+    color: white;
+    padding: 0.25rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.session-date, .rating-date {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.session-summary {
+    margin: 0.5rem 0;
+    line-height: 1.5;
+    color: var(--text-color);
+}
+
+.session-artifacts {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.session-artifacts a {
+    padding: 0.5rem 1rem;
+    background: var(--primary-color);
+    color: white;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
+}
+
+.session-artifacts a:hover {
+    opacity: 0.8;
+}
+
+.rater-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.rating-stars {
+    color: #ffd700;
+    font-size: 1rem;
+}
+
+.rating-feedback {
+    margin: 1rem 0;
+    padding: 1rem;
+    background: rgba(0,0,0,0.03);
+    border-radius: 6px;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+.rating-meta {
+    margin-top: 0.5rem;
+}
+
+.session-type-tag {
+    background: var(--border-color);
+    padding: 0.25rem 0.75rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.empty {
+    color: var(--text-secondary);
+    font-style: italic;
+    margin: 1rem 0;
+}
+
+.portfolio-cta {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.btn-large {
+    font-size: 1.2rem;
+    padding: 1rem 2rem;
+}
+
+@media (max-width: 768px) {
+    .portfolio-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .session-header, .rating-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+</style>
+{% endblock %}

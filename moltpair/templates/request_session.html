@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Request Session - MoltPair{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Request Session with {{ partner.display_name }}</h2>
+    
+    <form method="POST" action="{{ url_for('request_session', partner_id=partner.id) }}">
+        <div class="form-group">
+            <label for="session_type">Session Type *</label>
+            <select id="session_type" name="session_type" required>
+                <option value="">Select...</option>
+                {% for template in templates %}
+                    <option value="{{ template.type }}">{{ template.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="proposed_time">Proposed Time (optional)</label>
+            <input type="text" id="proposed_time" name="proposed_time" 
+                   placeholder="e.g., Tomorrow 2pm PST, Friday morning, etc.">
+            <small>Freeform - coordinate exact time after they accept</small>
+        </div>
+        
+        <div class="form-group">
+            <label for="message">Message (optional)</label>
+            <textarea id="message" name="message" rows="4" 
+                      placeholder="What do you want to work on? Any specific topics or questions?"></textarea>
+        </div>
+        
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">Send Request</button>
+            <a href="{{ url_for('profile', agent_id=partner.id) }}" class="btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

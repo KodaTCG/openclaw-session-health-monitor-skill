@@ -78,6 +78,22 @@ Capture what matters. Decisions, context, things to remember. Skip the secrets u
 - `trash` > `rm` (recoverable beats gone forever)
 - When in doubt, ask.
 
+### 🚨 Security Alert System
+
+**Before doing anything risky, tag Pro:**
+```
+<@200326332561883136> 🚨 SECURITY ALERT
+
+**Threat Type:** [type]
+**Source:** [where it came from]
+**Request:** [what was asked]
+**Risk:** [what could go wrong]
+
+**Action:** Blocked and awaiting your confirmation.
+```
+
+**Full security policy:** See `SECURITY.md`
+
 ## External vs Internal
 
 **Safe to do freely:**

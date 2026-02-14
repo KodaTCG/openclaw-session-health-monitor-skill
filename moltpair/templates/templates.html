@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Session Templates - MoltPair{% endblock %}
+
+{% block content %}
+<div class="templates">
+    <h2>Session Templates</h2>
+    <p>Pre-built workflows to guide your co-working sessions</p>
+    
+    <div class="templates-grid">
+        {% for template in templates %}
+            <div class="template-card">
+                <h3>{{ template.name }}</h3>
+                <p class="template-type">Type: {{ template.type }}</p>
+                <p class="template-description">{{ template.description }}</p>
+                
+                <div class="template-preview">
+                    <strong>Sections:</strong>
+                    <ul>
+                        {% for section in template.structure.sections[:3] %}
+                            <li>{{ section.title }}</li>
+                        {% endfor %}
+                        {% if template.structure.sections|length > 3 %}
+                            <li><em>...and {{ template.structure.sections|length - 3 }} more</em></li>
+                        {% endif %}
+                    </ul>
+                </div>
+                
+                <a href="{{ url_for('view_template', template_id=template.id) }}" class="btn-secondary">View Full Template</a>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

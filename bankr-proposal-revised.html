@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growth & Community Operations Proposal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 50%, #0d0d0d 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 16px;
+            margin-bottom: 50px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, #fff 0%, #a8a8a8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            color: #888;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+        
+        .team {
+            font-size: 1.1rem;
+            color: #6c5ce7;
+            font-weight: 500;
+        }
+        
+        .scope-section {
+            margin-bottom: 50px;
+        }
+        
+        .section-title {
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 30px;
+            text-align: center;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .scope-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        
+        .scope-box {
+            background: linear-gradient(145deg, #1e1e2e 0%, #252538 100%);
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid rgba(108, 92, 231, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .scope-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(108, 92, 231, 0.15);
+        }
+        
+        .scope-box.highlight {
+            border: 1px solid rgba(108, 92, 231, 0.4);
+            background: linear-gradient(145deg, #1e1e2e 0%, #2a2a45 100%);
+        }
+        
+        .scope-box.optional {
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .scope-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        
+        .scope-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #fff;
+        }
+        
+        .scope-hours {
+            font-size: 1.1rem;
+            color: #6c5ce7;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        
+        .scope-box ul {
+            list-style: none;
+        }
+        
+        .scope-box li {
+            padding: 8px 0;
+            padding-left: 24px;
+            position: relative;
+            color: #b8b8b8;
+            font-size: 0.95rem;
+        }
+        
+        .scope-box li::before {
+            content: "›";
+            position: absolute;
+            left: 0;
+            color: #6c5ce7;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .optional-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-left: 10px;
+        }
+        
+        .tiers-section {
+            background: linear-gradient(145deg, #1e1e2e 0%, #252538 100%);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 50px;
+            border: 1px solid rgba(108, 92, 231, 0.2);
+        }
+        
+        .tiers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .tier-box {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .tier-box.recommended {
+            border: 1px solid rgba(108, 92, 231, 0.4);
+            background: linear-gradient(145deg, rgba(108, 92, 231, 0.1) 0%, rgba(0,0,0,0.2) 100%);
+        }
+        
+        .tier-name {
+            font-size: 0.9rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+        
+        .tier-hours {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+        }
+        
+        .tier-hours span {
+            font-size: 1rem;
+            color: #888;
+            font-weight: 400;
+        }
+        
+        .setup-section {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 12px;
+            margin-top: 24px;
+        }
+        
+        .setup-label {
+            font-size: 0.9rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .why-now {
+            background: linear-gradient(145deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 50px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .why-now h2 {
+            font-size: 1.4rem;
+            margin-bottom: 24px;
+            text-align: center;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .why-now ul {
+            list-style: none;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .why-now li {
+            padding: 16px 0;
+            padding-left: 32px;
+            position: relative;
+            color: #b8b8b8;
+            font-size: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .why-now li:last-child {
+            border-bottom: none;
+        }
+        
+        .why-now li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #6c5ce7;
+            font-weight: bold;
+        }
+        
+        .terms-section {
+            background: rgba(0,0,0,0.2);
+            border-radius: 16px;
+            padding: 40px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        .terms-section h2 {
+            font-size: 1.4rem;
+            margin-bottom: 24px;
+            text-align: center;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        .terms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+        
+        .term-item {
+            padding: 20px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 8px;
+        }
+        
+        .term-label {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        
+        .term-value {
+            font-size: 1rem;
+            color: #fff;
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .scope-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .tiers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Growth & Community Operations Proposal</h1>
+            <div class="subtitle">Prepared for Bankr • Q2 2026 • Confidential</div>
+            <div class="team">Frenchie • Pro • Hans</div>
+        </div>
+        
+        <!-- Scope Overview -->
+        <div class="scope-section">
+            <h2 class="section-title">Scope Overview</h2>
+            
+            <div class="scope-grid">
+                <!-- SEO / Growth Content -->
+                <div class="scope-box highlight">
+                    <div class="scope-header">
+                        <div class="scope-title">SEO / Growth Content</div>
+                        <div class="scope-hours">166-275 hrs/mo</div>
+                    </div>
+                    <ul>
+                        <li>Reddit & alternative socials</li>
+                        <li>Blog posts, AI forums, SEO writeups</li>
+                        <li>Thought leadership & long-form threads</li>
+                        <li>Video content & demo reels</li>
+                        <li>Dev creator partnerships</li>
+                        <li>Production management & reviews</li>
+                    </ul>
+                </div>
+                
+                <!-- Discord Ops & Ticketing -->
+                <div class="scope-box highlight">
+                    <div class="scope-header">
+                        <div class="scope-title">Discord Ops & Ticketing</div>
+                        <div class="scope-hours">280-305 hrs/mo</div>
+                    </div>
+                    <ul>
+                        <li>Community management & engagement</li>
+                        <li>Ticketing support & triage</li>
+                        <li>AI Discord assistant setup & maintenance</li>
+                        <li>Token launch bot integration</li>
+                        <li>Channel structure & updates</li>
+                        <li>Security & scam prevention</li>
+                    </ul>
+                </div>
+                
+                <!-- Web Security -->
+                <div class="scope-box optional">
+                    <div class="scope-header">
+                        <div class="scope-title">Web Security <span class="optional-badge">Optional</span></div>
+                        <div class="scope-hours">2 hrs/mo ongoing</div>
+                    </div>
+                    <ul>
+                        <li>Initial firewall & infrastructure review</li>
+                        <li>Ongoing threat monitoring</li>
+                        <li>Monthly advisory check-ins</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Monthly Retainer Tiers -->
+        <div class="tiers-section">
+            <h2 class="section-title">Monthly Retainer</h2>
+            
+            <div class="tiers-grid">
+                <div class="tier-box">
+                    <div class="tier-name">Core</div>
+                    <div class="tier-hours">446 <span>hrs/mo</span></div>
+                </div>
+                
+                <div class="tier-box recommended">
+                    <div class="tier-name">Growth</div>
+                    <div class="tier-hours">515 <span>hrs/mo</span></div>
+                </div>
+                
+                <div class="tier-box">
+                    <div class="tier-name">Full Scope</div>
+                    <div class="tier-hours">582 <span>hrs/mo</span></div>
+                </div>
+            </div>
+            
+            <div class="setup-section">
+                <div class="setup-label">One-Time Setup</div>
+            </div>
+        </div>
+        
+        <!-- Why Now -->
+        <div class="why-now">
+            <h2>Why Now</h2>
+            <ul>
+                <li>Token launch momentum requires dedicated community infrastructure and proactive security posture from day one</li>
+                <li>Early SEO investment compounds significantly; delaying 3-6 months creates lasting gap vs. competitors</li>
+                <li>Discord community at inflection point—without structured ops, growth becomes chaotic and support debt accumulates</li>
+            </ul>
+        </div>
+        
+        <!-- Proposed Terms -->
+        <div class="terms-section">
+            <h2>Proposed Terms</h2>
+            <div class="terms-grid">
+                <div class="term-item">
+                    <div class="term-label">Contract Term</div>
+                    <div class="term-value">3-month initial commitment, month-to-month thereafter</div>
+                </div>
+                <div class="term-item">
+                    <div class="term-label">Billing Cycle</div>
+                    <div class="term-value">Monthly, payable at start of each month</div>
+                </div>
+                <div class="term-item">
+                    <div class="term-label">Hour Allocation</div>
+                    <div class="term-value">Variable based on selected tier; unused hours rollover 1 month</div>
+                </div>
+                <div class="term-item">
+                    <div class="term-label">Reporting</div>
+                    <div class="term-value">Weekly standups + monthly performance dashboards</div>
+                </div>
+                <div class="term-item">
+                    <div class="term-label">Kickoff</div>
+                    <div class="term-value">7-10 days from signed agreement</div>
+                </div>
+                <div class="term-item">
+                    <div class="term-label">Availability</div>
+                    <div class="term-value">7-day coverage with emergency escalation</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

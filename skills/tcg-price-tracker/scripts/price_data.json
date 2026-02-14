@@ -6,7 +6,8 @@
     "game": "mtg",
     "release_date": "2026-02-14",
     "prices": {
-      "2026-02-12": 83.46
+      "2026-02-12": 83.46,
+      "2026-02-13": 83.46
     }
   },
   "the-one-ring-mythic": {
@@ -16,7 +17,38 @@
     "game": "mtg",
     "release_date": "2023-06-23",
     "prices": {
-      "2026-02-12": 95.12
+      "2026-02-12": 95.12,
+      "2026-02-13": 95.12
+    }
+  },
+  "cynthias-garchomp-ex-sir": {
+    "card_name": "Cynthia's Garchomp ex",
+    "set": "Mega Evolution: Ascended Heroes",
+    "rarity": "SIR",
+    "game": "pokemon",
+    "release_date": "2026-01-30",
+    "prices": {
+      "2026-02-13": 6.99
+    }
+  },
+  "umbreon-vmax-rainbow-rare": {
+    "card_name": "Umbreon VMAX",
+    "set": "Mega Evolution: Ascended Heroes",
+    "rarity": "Rainbow Rare",
+    "game": "pokemon",
+    "release_date": "2026-01-30",
+    "prices": {
+      "2026-02-13": 15.99
+    }
+  },
+  "lillies-clefairy-ex-sir": {
+    "card_name": "Lillie's Clefairy ex",
+    "set": "Destined Rivals",
+    "rarity": "SIR",
+    "game": "pokemon",
+    "release_date": "2025-10-03",
+    "prices": {
+      "2026-02-13": 15.99
     }
   }
 }

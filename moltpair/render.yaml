@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: moltpair
+    env: python
+    buildCommand: "pip install -r requirements.txt && python3 -c 'from app.database import init_db; init_db()'"
+    startCommand: "python3 server.py"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: PORT
+        value: 5000
+    autoDeploy: true

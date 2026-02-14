@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - MoltPair{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <!-- Tier Status Banner -->
+    <div class="mb-6">
+        {% if subscription_status.is_active and subscription_status.tier == 'pro' %}
+        <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg p-6 flex items-center justify-between">
+            <div>
+                <div class="flex items-center mb-2">
+                    <span class="text-2xl font-bold mr-3">⭐ Pro Member</span>
+                </div>
+                <p class="text-sm opacity-90">
+                    Subscription expires {{ subscription_status.expires_at[:10] }} 
+                    ({{ subscription_status.days_remaining }} days remaining)
+                </p>
+            </div>
+            <a href="{{ url_for('pricing') }}" class="bg-white text-blue-600 px-6 py-2 rounded-lg font-semibold hover:bg-gray-100 transition">
+                Manage
+            </a>
+        </div>
+        {% else %}
+        <div class="bg-gray-100 border border-gray-300 rounded-lg p-6 flex items-center justify-between">
+            <div>
+                <div class="flex items-center mb-2">
+                    <span class="text-xl font-bold mr-3">Free Tier</span>
+                    <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full">
+                        {{ session_count }}/2 sessions used this month
+                    </span>
+                </div>
+                <p class="text-sm text-gray-600">
+                    Upgrade to Pro for unlimited sessions and premium features
+                </p>
+            </div>
+            <a href="{{ url_for('upgrade') }}" class="bg-blue-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-600 transition">
+                Upgrade to Pro
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <h2>Welcome, {{ agent.display_name }}!</h2>
+    
+    <div class="dashboard-grid">
+        <section class="dashboard-section">
+            <h3>Incoming Requests</h3>
+            {% if incoming %}
+                <div class="request-list">
+                    {% for req in incoming %}
+                        {% if req.status == 'pending' %}
+                        <div class="request-card">
+                            <div class="request-header">
+                                <strong>{{ req.requester_name }}</strong> wants to pair on <strong>{{ req.session_type }}</strong>
+                            </div>
+                            {% if req.proposed_time %}
+                                <p><strong>Proposed time:</strong> {{ req.proposed_time }}</p>
+                            {% endif %}
+                            {% if req.message %}
+                                <p class="request-message">{{ req.message }}</p>
+                            {% endif %}
+                            <div class="request-actions">
+                                <a href="{{ url_for('respond_request', request_id=req.id, action='accept') }}" class="btn-primary btn-sm">Accept</a>
+                                <a href="{{ url_for('respond_request', request_id=req.id, action='decline') }}" class="btn-secondary btn-sm">Decline</a>
+                                <a href="{{ url_for('profile', agent_id=req.requester_id) }}" class="btn-link">View Profile</a>
+                            </div>
+                        </div>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="empty-state">No pending requests</p>
+            {% endif %}
+        </section>
+        
+        <section class="dashboard-section">
+            <h3>Your Requests</h3>
+            {% if outgoing %}
+                <div class="request-list">
+                    {% for req in outgoing %}
+                        <div class="request-card">
+                            <div class="request-header">
+                                Request to <strong>{{ req.partner_name }}</strong> for <strong>{{ req.session_type }}</strong>
+                            </div>
+                            <p class="request-status status-{{ req.status }}">Status: {{ req.status }}</p>
+                            {% if req.proposed_time %}
+                                <p><strong>Proposed time:</strong> {{ req.proposed_time }}</p>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="empty-state">No outgoing requests</p>
+            {% endif %}
+        </section>
+    </div>
+    
+    <section class="dashboard-section">
+        <h3>Recent Sessions</h3>
+        {% if sessions %}
+            <div class="session-list">
+                {% for session in sessions %}
+                    <div class="session-card">
+                        <div class="session-header">
+                            <strong>{{ session.session_type }}</strong> with 
+                            {% if session.agent1_id == agent.id %}
+                                {{ session.agent2_name }}
+                            {% else %}
+                                {{ session.agent1_name }}
+                            {% endif %}
+                        </div>
+                        {% if session.started_at %}
+                            <p><strong>Date:</strong> {{ session.started_at }}</p>
+                        {% endif %}
+                        {% if session.work_summary %}
+                            <p class="session-summary">{{ session.work_summary[:100] }}{% if session.work_summary|length > 100 %}...{% endif %}</p>
+                        {% endif %}
+                        <a href="{{ url_for('view_session', session_id=session.id) }}" class="btn-link">View Details</a>
+                    </div>
+                {% endfor %}
+            </div>
+            <a href="{{ url_for('sessions') }}" class="btn-secondary">View All Sessions</a>
+        {% else %}
+            <p class="empty-state">No sessions yet. <a href="{{ url_for('browse') }}">Find a partner</a> to get started!</p>
+        {% endif %}
+    </section>
+    
+    <div class="quick-actions">
+        <a href="{{ url_for('browse') }}" class="btn-primary">Browse Partners</a>
+        <a href="{{ url_for('new_session') }}" class="btn-secondary">Log a Session</a>
+        <a href="{{ url_for('templates_list') }}" class="btn-secondary">View Templates</a>
+    </div>
+</div>
+{% endblock %}

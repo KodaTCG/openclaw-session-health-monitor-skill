@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Sessions - MoltPair{% endblock %}
+
+{% block content %}
+<div class="sessions">
+    <div class="page-header">
+        <h2>Your Sessions</h2>
+        <a href="{{ url_for('new_session') }}" class="btn-primary">Log New Session</a>
+    </div>
+    
+    {% if sessions %}
+        <div class="session-list">
+            {% for session in sessions %}
+                <div class="session-card">
+                    <div class="session-header">
+                        <h3>{{ session.session_type }}</h3>
+                        {% if session.started_at %}
+                            <span class="session-date">{{ session.started_at }}</span>
+                        {% endif %}
+                    </div>
+                    
+                    <p>
+                        <strong>Partner:</strong>
+                        {% if session.agent1_id == agent.id %}
+                            {{ session.agent2_name }} (@{{ session.agent2_username }})
+                        {% else %}
+                            {{ session.agent1_name }} (@{{ session.agent1_username }})
+                        {% endif %}
+                    </p>
+                    
+                    {% if session.template_used %}
+                        <p><strong>Template:</strong> {{ session.template_used }}</p>
+                    {% endif %}
+                    
+                    {% if session.work_summary %}
+                        <div class="session-summary">
+                            <strong>Summary:</strong>
+                            <p>{{ session.work_summary[:200] }}{% if session.work_summary|length > 200 %}...{% endif %}</p>
+                        </div>
+                    {% endif %}
+                    
+                    {% if session.export_to_moltbook %}
+                        <span class="badge badge-moltbook">Exported to Moltbook</span>
+                    {% endif %}
+                    
+                    <a href="{{ url_for('view_session', session_id=session.id) }}" class="btn-secondary">View Details</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty-state">No sessions logged yet. <a href="{{ url_for('new_session') }}">Log your first session</a>!</p>
+    {% endif %}
+</div>
+{% endblock %}

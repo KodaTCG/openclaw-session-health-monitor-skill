@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Hours Overview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #1a2a3a 0%, #0d1b2a 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #e8f0f8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: #ffffff;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .header p {
+            color: #7a9fc0;
+            font-size: 1.1rem;
+        }
+
+        .summary-bar {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 24px 32px;
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .summary-item {
+            text-align: center;
+        }
+
+        .summary-item .label {
+            color: #7a9fc0;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+
+        .summary-item .value {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #64b5f6;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #64b5f6, #90caf9);
+            opacity: 0.7;
+        }
+
+        .service-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .service-card.priority-seo::before {
+            background: linear-gradient(90deg, #81c784, #a5d6a7);
+            height: 4px;
+        }
+
+        .service-card.priority-seo:hover {
+            border-color: rgba(129, 199, 132, 0.3);
+        }
+
+        .service-card.static-hours::before {
+            background: linear-gradient(90deg, #ffb74d, #ffcc80);
+        }
+
+        .service-name {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #ffffff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .service-icon {
+            font-size: 1.4rem;
+        }
+
+        .hours-display {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .hours-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #64b5f6;
+            line-height: 1;
+        }
+
+        .service-card.priority-seo .hours-number {
+            color: #81c784;
+        }
+
+        .service-card.static-hours .hours-number {
+            color: #ffb74d;
+        }
+
+        .hours-unit {
+            color: #7a9fc0;
+            font-size: 0.95rem;
+        }
+
+        .hours-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-top: 16px;
+            overflow: hidden;
+        }
+
+        .hours-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #64b5f6, #90caf9);
+            border-radius: 3px;
+            transition: width 0.8s ease;
+        }
+
+        .service-card.priority-seo .hours-fill {
+            background: linear-gradient(90deg, #81c784, #a5d6a7);
+        }
+
+        .service-card.static-hours .hours-fill {
+            background: linear-gradient(90deg, #ffb74d, #ffcc80);
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 12px;
+        }
+
+        .tag-seo {
+            background: rgba(129, 199, 132, 0.15);
+            color: #81c784;
+        }
+
+        .tag-static {
+            background: rgba(255, 183, 77, 0.15);
+            color: #ffb74d;
+        }
+
+        .tag-standard {
+            background: rgba(100, 181, 246, 0.15);
+            color: #64b5f6;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #5a7a9a;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 640px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-bar {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .hours-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Monthly Service Hours</h1>
+            <p>Estimated time allocation across all service categories</p>
+        </div>
+
+        <div class="summary-bar">
+            <div class="summary-item">
+                <div class="label">Total Services</div>
+                <div class="value">8</div>
+            </div>
+            <div class="summary-item">
+                <div class="label">Monthly Hours</div>
+                <div class="value">520</div>
+            </div>
+            <div class="summary-item">
+                <div class="label">Weekly Average</div>
+                <div class="value">130</div>
+            </div>
+            <div class="summary-item">
+                <div class="label">Daily Average</div>
+                <div class="value">~17</div>
+            </div>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card priority-seo">
+                <div class="service-name">
+                    <span class="service-icon">📈</span>
+                    SEO Management
+                </div>
+                <div class="hours-display">
+                    <span class="hours-number">144</span>
+                    <span class="hours-unit">hours/month</span>
+                </div>
+                <div class="hours-bar">
+                    <div class="hours-fill" style="width: 100%"></div>
+                </div>
+                <span class="tag tag-seo">Priority Focus</span>
+            </div>
+
+            <div class="service-card">
+                <div class="service-name">
+                    <span class="service-icon">🎨</span>
+                    Graphic Design
+                </div>
+                <div class="hours-display">
+                    <span class="hours-number">104</span>
+                    <span class="hours-unit">hours/month</span>
+                </div>
+                <div class="hours-bar">
+                    <div class="hours-fill" style="width: 72%"></div>
+                </div>
+                <span class="tag tag-standard">Creative</span>
+            </div>
+
+            <div class="service-card">
+                <div class="service-name">
+                    <span class="service-icon">✍️</span>
+                    Content Creation
+                </div>
+                <div class="hours-display">
+                    <span class="hours-number">81</span>
+                    <span class="hours-unit">hours/month</span>
+                </div>
+                <div class="hours-bar">
+                    <div class="hours-fill" style="width: 56%"></div>
+                </div>
+                <span class="tag tag-standard">Content</span>
+            </div>
+
+            <div class="service-card">
+                <div class="service-name">
+                    <span class="service-icon">🎬</span>
+                    Video Editing
+                </div>
+                <div class="hours-display">
+                    <span class="hours-number">55</span>
+                    <span class="hours-unit">hours/month</span>
+                </div>
+                <div class="hours-bar">
+                    <div class="hours-fill" style="width: 38%"></div>
+                </div>
+                <span class="tag tag-standard">Media</span>
+            </div>
+
+            <div class="service-card">
+                <div class="service-name">
+                    <span class="service-icon">📱</span>
+                    Social Media Management
+                </div>
+                <div class="hours-display">
+                    <span class="hours-number">48</span>
+                    <span class="hours-unit">hours/month</span>
+                </div>
+                <div class="hours-bar">
+                    <div class="hours-fill" style="width: 33%"></div>
+                </div>
+                <span class="tag tag-standard">Engagement</span>
+            </div>
+
+            <div class="service-card">
+                <div class="service-name">
+                    <span class="service-icon">💻</span>
+                    Web Development
+                </div>
+                <div class="hours-display">
+                    <span class="hours-number">29</span>
+                    <span class="hours-unit">hours/month</span>
+                </div>
+                <div class="hours-bar">
+                    <div class="hours-fill" style="width: 20%"></div>
+                </div>
+                <span class="tag tag-standard">Technical</span>
+            </div>
+
+            <div class="service-card">
+                <div class="service-name">
+                    <span class="service-icon">💬</span>
+                    Discord Management
+                </div>
+                <div class="hours-display">
+                    <span class="hours-number">35</span>
+                    <span class="hours-unit">hours/month</span>
+                </div>
+                <div class="hours-bar">
+                    <div class="hours-fill" style="width: 24%"></div>
+                </div>
+                <span class="tag tag-standard">Community</span>
+            </div>
+
+            <div class="service-card static-hours">
+                <div class="service-name">
+                    <span class="service-icon">🔒</span>
+                    Web Security
+                </div>
+                <div class="hours-display">
+                    <span class="hours-number">20</span>
+                    <span class="hours-unit">hours/month</span>
+                </div>
+                <div class="hours-bar">
+                    <div class="hours-fill" style="width: 14%"></div>
+                </div>
+                <span class="tag tag-static">Fixed Allocation</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>Service hours are estimated monthly allocations • Subject to adjustment based on project requirements</p>
+        </div>
+    </div>
+</body>
+</html>
