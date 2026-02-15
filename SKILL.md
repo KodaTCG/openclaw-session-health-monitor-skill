@@ -1,3 +1,9 @@
+---
+name: session-health-monitor
+description: Prevents 413 context overflow errors through proactive token monitoring, compression, and sub-agent routing. Discord-optimized with aggressive thresholds. Auto-compresses sessions and routes heavy tasks to sub-agents.
+metadata: { "openclaw": { "emoji": "💓" } }
+---
+
 # Session Health Monitor
 
 **Prevents 413 context overflow errors** through proactive token monitoring, compression, and sub-agent routing.
