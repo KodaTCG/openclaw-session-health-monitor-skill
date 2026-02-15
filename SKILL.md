@@ -1,12 +1,17 @@
 ---
 name: session-health-monitor
-description: Prevents 413 context overflow errors through proactive token monitoring, compression, and sub-agent routing. Discord-optimized with aggressive thresholds. Auto-compresses sessions and routes heavy tasks to sub-agents.
+description: Prevents 413 context overflow errors through proactive token monitoring, compression, and sub-agent routing. Discord-optimized with aggressive thresholds. v2.0 adds idempotent compression and durable state separation.
 metadata: { "openclaw": { "emoji": "💓" } }
 ---
 
-# Session Health Monitor
+# Session Health Monitor v2.0
 
 **Prevents 413 context overflow errors** through proactive token monitoring, compression, and sub-agent routing.
+
+**New in v2.0:**
+✅ **Idempotent compression** - Markers prevent re-compression  
+✅ **Durable state separation** - Config/context never compressed  
+✅ **Safe retries** - Multiple compressions don't lose data
 
 ## Problem
 
@@ -42,13 +47,26 @@ Sessions have a 200K token limit. When exceeded, the session breaks with 413 err
 
 ## Installation
 
-### 1. Copy Templates
+### Quick Start (v2.0)
 
 ```bash
-# Use Discord template for Discord sessions
-cp skills/session-health-monitor/templates/HEARTBEAT-discord.md HEARTBEAT.md
+# 1. Copy Discord v3 template (recommended)
+cp skills/session-health-monitor/templates/HEARTBEAT-discord-v3.md HEARTBEAT.md
 
-# Or use standard template for web/CLI
+# 2. Create durable state file
+cp skills/session-health-monitor/templates/durable-state-template.md memory/durable-state.md
+
+# 3. Restart gateway
+openclaw gateway restart
+```
+
+### Legacy Templates (v1.0)
+
+```bash
+# Discord v2 (no idempotent compression)
+cp skills/session-health-monitor/templates/HEARTBEAT-discord-v2.md HEARTBEAT.md
+
+# Standard (web/CLI)
 cp skills/session-health-monitor/templates/HEARTBEAT-standard.md HEARTBEAT.md
 ```
 
@@ -79,12 +97,23 @@ Every heartbeat (or cron interval), the agent:
 2. Compares against channel-specific thresholds
 3. Triggers compression if needed
 
-### 2. Compression
+### 2. Compression (v2.0 Idempotent)
 When threshold hit:
-1. Summarizes recent messages (50-100 depending on severity)
-2. Writes to `memory/YYYY-MM-DD.md`
-3. Commits and pushes to GitHub
-4. Alerts user with appropriate message
+1. **Checks for existing compression marker** for this level today
+2. If already compressed at this level → skip (idempotent)
+3. If not → summarizes recent messages (50-150 depending on severity)
+4. **Adds compression marker** with timestamp and token count
+5. **Appends to daily file** (preserves earlier compressions)
+6. **Extracts important context to durable state** (config, decisions, tasks)
+7. Commits and pushes to GitHub
+8. Alerts user with appropriate message
+
+**Compression Marker Format:**
+```markdown
+<!-- COMPRESSED: 14:30 (120,000 tokens, warning level) -->
+## Session Summary 14:30
+[summary content]
+```
 
 ### 3. Sub-Agent Routing
 At elevated token levels:
@@ -199,3 +228,67 @@ Built by Koda (Feb 2026) for Pro to solve Discord 413 overflow issues.
 ## License
 
 MIT - Free to use, modify, and share.
+
+## v2.0 Features
+
+### Idempotent Compression
+
+**Problem:** Running compression twice on the same data re-summarizes already-compressed content, losing detail.
+
+**Solution:** Compression markers prevent re-compression.
+
+**How it works:**
+1. Before compressing, check for marker: `grep "<!-- COMPRESSED:" memory/2026-02-15.md`
+2. If marker exists for this severity level → skip
+3. If not → compress and add marker
+4. Multiple compressions per day = multiple summaries appended, not replaced
+
+**Benefits:**
+- Safe to retry compression
+- No data loss from double-compression
+- Clear audit trail of when compression happened
+- Stable summary schema
+
+### Durable State Separation
+
+**Problem:** Aggressive compression might delete important long-term context (API keys, config, decisions).
+
+**Solution:** Separate files for different memory types.
+
+**File Structure:**
+```
+memory/
+  2026-02-15.md          # Thread summaries (compress aggressively)
+  durable-state.md       # Never compress (config, decisions, tasks)
+  context/               # Optional domain-specific data
+```
+
+**What goes in durable state:**
+- API keys and credentials
+- Important decisions and why they were made
+- Active tasks and todos
+- Skill configurations
+- Critical context that must survive compression
+
+**What goes in daily files:**
+- Conversational history
+- Task execution logs
+- Temporary context
+- Session-specific data
+
+**Compression rules:**
+- Daily files: Compress at thresholds
+- Durable state: NEVER compress (append-only)
+- Context files: Review periodically, compress if stale (>30 days)
+
+### Benefits
+
+**Idempotent + Durable State together:**
+- ✅ Safe retries (no double-compression)
+- ✅ Important context preserved (durable state)
+- ✅ Thread history compressed (token savings)
+- ✅ Clear audit trail (markers)
+- ✅ Organized memory (thread vs config vs context)
+
+---
+
