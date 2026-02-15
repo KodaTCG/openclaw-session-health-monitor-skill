@@ -1,9 +1,10 @@
-# Session Health Monitor - Quick Start
+# Session Health Monitor v2.0 - Quick Start
 
 ## What This Does
 
 Prevents 413 context overflow errors through:
-- **Auto-compression** of chat history to memory files
+- **Auto-compression** of chat history to memory files (v2.0: idempotent with markers)
+- **Durable state separation** (v2.0: config/context never compressed)
 - **Sub-agent routing** for heavy tasks (saves 70-90% tokens)
 - **Channel-aware thresholds** (Discord = aggressive, web/CLI = standard)
 - **Git auto-backup** after every compression
