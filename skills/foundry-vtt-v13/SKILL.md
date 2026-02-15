@@ -194,6 +194,9 @@ See [templates/compatibility-wrapper.js](templates/compatibility-wrapper.js) for
 - **Official API:** https://foundryvtt.com/api/
 - **Community Wiki:** https://foundryvtt.wiki/en/development/api
 - **Discord:** Foundry VTT Discord #module-development
+- **Production Examples:** [references/real-world-examples.md](references/real-world-examples.md)
+  - Showdown (duel system): https://github.com/Grndnpnd/Showdown-Foundry-Module
+  - Fey Circle (ritual system): https://github.com/Grndnpnd/Fey-Circle-Ritual-Foundry-Module
 - **This skill:** Built from hard-won production experience (Feb 2026)
 
 ## Files in This Skill
@@ -205,7 +208,8 @@ foundry-vtt-v13/
 │   ├── v13-breaking-changes.md    # Full breaking changes list
 │   ├── core-patterns.md           # Sockets, state, actors, dialogs
 │   ├── common-mistakes.md         # Gotchas table with fixes
-│   └── debugging.md               # Console tools, testing, logs
+│   ├── debugging.md               # Console tools, testing, logs
+│   └── real-world-examples.md     # Production modules (Showdown, Fey Circle)
 └── templates/
     ├── module-template/           # Starter module scaffold
     └── compatibility-wrapper.js   # Cross-version helpers
