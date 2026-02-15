@@ -342,7 +342,7 @@
       <div class="finalScore">TIME SURVIVED: <span id="finalScoreValue">0</span>s</div>
       <div id="newHighScore" class="newHighScore" style="display:none;">🎉 NEW HIGH SCORE!</div>
       <div style="margin-top: 20px; display: flex; gap: 10px; flex-direction: column;">
-        <button class="button" onclick="tweetScore()">🐦 TWEET SCORE</button>
+        <button class="button" onclick="tweetScore(lastGameWasHighScore)">🐦 TWEET SCORE</button>
         <button class="button" onclick="startGame()" style="background: rgba(255,255,255,0.1);">RETRY</button>
       </div>
       <div class="hint">Tap rhythmically to fly</div>
@@ -397,11 +397,22 @@
     let scoreTimer = 0; // For 1 point per second timing
     let invincible = false;
     let invincibleTimer = 0;
+    let lastGameWasHighScore = false;
     let boosting = false;
     let boostTimer = 0;
     let powerups = [];
     let powerupSpawnTimer = 0;
     let nextPowerupSpawn = 300; // frames until next power-up (5 seconds at 60fps)
+    // Version 2.1 - Final reset before contest submission
+    const GAME_VERSION = '2.1';
+    const savedVersion = localStorage.getItem('bullRunGameVersion');
+    
+    if (savedVersion !== GAME_VERSION) {
+      // New version, reset scores
+      localStorage.removeItem('bullRunBestScore');
+      localStorage.setItem('bullRunGameVersion', GAME_VERSION);
+    }
+    
     let bestScore = parseInt(localStorage.getItem('bullRunBestScore')) || 0;
     let attempts = parseInt(localStorage.getItem('bullRunAttempts')) || 0;
 
@@ -793,36 +804,18 @@
     // Update game state
     // Spawn power-up
     function spawnPowerup() {
-      // Find a candle to replace (prefer candles that are visible on screen)
-      if (candles.length === 0) {
-        console.log('No candles available for power-up spawn');
-        return;
-      }
-      
-      // Filter for candles that are on-screen or about to enter
-      const validCandles = candles.filter(c => c.x > 0 && c.x < GAME_WIDTH + 100);
-      
-      if (validCandles.length === 0) {
-        console.log('No valid candles in range for power-up spawn');
-        return;
-      }
-      
-      const targetCandle = validCandles[Math.floor(Math.random() * validCandles.length)];
-      console.log('Spawning power-up at candle position:', targetCandle.x);
+      // Spawn powerup offscreen to the right (like candles)
+      const randomY = Math.random() * (GAME_HEIGHT - 200) + 100;
       
       powerups.push({
-        x: targetCandle.x,
-        y: targetCandle.gapY + targetCandle.gapHeight / 2,
-        size: 48,
+        x: GAME_WIDTH + 50, // Spawn offscreen right (same as candles)
+        y: randomY,
+        size: 40, // Smaller, more collectible
         collected: false,
         pulseTimer: 0
       });
       
-      // Remove the candle
-      const index = candles.indexOf(targetCandle);
-      if (index > -1) {
-        candles.splice(index, 1);
-      }
+      console.log('Power-up spawned at:', GAME_WIDTH + 50, randomY);
     }
     
     // Update power-ups
@@ -844,6 +837,11 @@
         const p = powerups[i];
         p.pulseTimer += 0.1;
         
+        // Move powerup left with the game speed
+        if (gameState === 'playing') {
+          p.x -= gameSpeed;
+        }
+        
         // Check collision with Koda (center of Koda sprite is koda.x + 32, koda.y + 32)
         if (!p.collected && gameState === 'playing') {
           const kodaCenterX = koda.x + 32;
@@ -861,8 +859,8 @@
           }
         }
         
-        // Remove collected powerups
-        if (p.collected) {
+        // Remove powerups that are off screen or collected
+        if (p.collected || p.x < -100) {
           powerups.splice(i, 1);
         }
       }
@@ -874,7 +872,7 @@
       boosting = true;
       boostTimer = Date.now();
       invincible = true;
-      invincibleTimer = 300; // 5 seconds at 60fps
+      invincibleTimer = 120; // 2 seconds at 60fps
       
       // Create boost collection particles
       for (let i = 0; i < 30; i++) {
@@ -895,11 +893,17 @@
     function drawPowerups(ctx) {
       for (const p of powerups) {
         if (!p.collected) {
+          // Validate coordinates
+          if (!isFinite(p.x) || !isFinite(p.y) || !isFinite(p.size)) {
+            console.error('Invalid powerup data:', p);
+            continue;
+          }
+          
           ctx.save();
           
           // Pulsing glow
-          const pulse = Math.sin(p.pulseTimer) * 0.3 + 1;
-          const glowSize = p.size * pulse;
+          const pulse = Math.sin(p.pulseTimer || 0) * 0.3 + 1;
+          const glowSize = Math.max(1, p.size * pulse); // Ensure minimum size of 1
           
           const gradient = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, glowSize);
           gradient.addColorStop(0, 'rgba(255, 165, 0, 0.4)');
@@ -919,13 +923,14 @@
         }
       }
       
-      // Draw boost effect
-      if (boosting) {
+      // Draw invincibility aura (centered on Koda)
+      if (invincible) {
         ctx.save();
-        ctx.strokeStyle = 'rgba(0, 200, 255, 0.5)';
-        ctx.lineWidth = 3;
+        ctx.strokeStyle = 'rgba(157, 78, 221, 0.6)'; // Purple glow
+        ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.arc(koda.x, koda.y, 42 + Math.sin(Date.now() / 100) * 5, 0, Math.PI * 2);
+        // Center on Koda sprite (koda.x + 32, koda.y + 32)
+        ctx.arc(koda.x + 32, koda.y + 32, 42 + Math.sin(Date.now() / 100) * 5, 0, Math.PI * 2);
         ctx.stroke();
         ctx.restore();
       }
@@ -1143,6 +1148,9 @@
         ctx.restore();
       });
       
+      // Draw power-ups (before Koda so they appear behind)
+      drawPowerups(ctx);
+      
       // Draw koda on start screen (centered)
       if (gameState === 'start') {
         ctx.save();
@@ -1198,9 +1206,6 @@
         
         ctx.restore();
       }
-      
-      // Draw power-ups
-      drawPowerups(ctx);
       
       // Draw particles
       particles.forEach(p => {
@@ -1266,6 +1271,7 @@
     // Show game over screen
     function showGameOverScreen() {
       const isNewHighScore = score > bestScore;
+      lastGameWasHighScore = isNewHighScore;
       
       if (isNewHighScore) {
         bestScore = score;
@@ -1285,6 +1291,7 @@
     // Show victory screen
     function showVictoryScreen() {
       const isNewHighScore = score > bestScore;
+      lastGameWasHighScore = isNewHighScore;
       
       if (isNewHighScore) {
         bestScore = score;
@@ -1310,9 +1317,16 @@
     }
     
     // Tweet score
-    function tweetScore() {
+    function tweetScore(isHighScore = false) {
       const time = score;
-      const text = `I survived ${time} seconds in Bull Run Rocket! 🚀🐻\n\nPlaying for BNKR Bingo at #ETHDenver 2026!\n\nCan you beat my score?`;
+      let text;
+      
+      if (isHighScore) {
+        text = `🎉 NEW HIGH SCORE! 🎉\n\nI just survived ${time} seconds in Bull Run Rocket! 🚀🐻\n\nPlaying for BNKR Bingo at #ETHDenver 2026!\n\nCan you beat my record?`;
+      } else {
+        text = `I survived ${time} seconds in Bull Run Rocket! 🚀🐻\n\nPlaying for BNKR Bingo at #ETHDenver 2026!\n\nCan you beat my score?`;
+      }
+      
       const url = 'https://bull-run-rocket.vercel.app';
       const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
       window.open(tweetUrl, '_blank');
