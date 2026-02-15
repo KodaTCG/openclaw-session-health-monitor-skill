@@ -1,0 +1,24 @@
+{
+  "discord": {
+    "warning": 120000,
+    "critical": 150000,
+    "emergency": 170000,
+    "lockdown": 185000,
+    "heartbeat_interval_minutes": 30,
+    "compression_depth": 100,
+    "block_images_at": 170000,
+    "auto_subagent_at": 120000,
+    "force_subagent_at": 150000
+  },
+  "default": {
+    "warning": 150000,
+    "critical": 170000,
+    "emergency": 185000,
+    "lockdown": 195000,
+    "heartbeat_interval_minutes": 120,
+    "compression_depth": 50,
+    "block_images_at": null,
+    "auto_subagent_at": 150000,
+    "force_subagent_at": 170000
+  }
+}

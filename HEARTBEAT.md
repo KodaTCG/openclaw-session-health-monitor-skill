@@ -1,19 +1,40 @@
 # HEARTBEAT.md
 
-## Session Health Check (Every Heartbeat)
+## Session Health Check (Every Heartbeat - Discord Aggressive Mode)
 **FIRST PRIORITY:** Check token usage to prevent session overflow.
 
-1. Check current token count (look at system warnings or call `session_status`)
-2. If **≥150K tokens (75%)**:
-   - 🟡 **WARNING**: Summarize recent work to `memory/YYYY-MM-DD.md`
-   - Commit and push to GitHub: `/home/profeeder/.openclaw/workspace/scripts/memory-checkpoint.sh`
-   - Alert Pro: "Session at 75% capacity — summarized work, ready for reset when convenient"
-3. If **≥180K tokens (90%)**:
-   - 🔴 **CRITICAL**: Alert Pro immediately: "Session at 90% — reset needed ASAP to prevent overflow"
-   - Create emergency summary in memory file
-   - Push to GitHub
+**Discord Mode Active:** More aggressive thresholds due to images + group chat (3-5x faster token burn)
 
-**Rule:** Proactive compression beats emergency resets. Check tokens, write it down, commit often.
+1. Check current token count (look at system warnings or call `session_status`)
+
+2. **At 120K tokens (60% - WARNING):**
+   - 🟡 Light compression (last 50 messages → `memory/YYYY-MM-DD.md`)
+   - Auto-route heavy tasks to sub-agents
+   - Commit to GitHub
+   - Alert Pro: "Discord session at 60% — light compression done, routing heavy tasks to sub-agents"
+
+3. **At 150K tokens (75% - CRITICAL):**
+   - 🔴 Aggressive compression (last 100 messages → memory)
+   - Force ALL tasks to sub-agents
+   - Commit to GitHub
+   - Alert Pro: "Discord session at 75% — aggressive compression, all tasks now use sub-agents. Reset recommended soon."
+
+4. **At 170K tokens (85% - EMERGENCY):**
+   - 🚫 Block image uploads (10-30K tokens each = overflow risk)
+   - Emergency compression
+   - Minimal responses only
+   - Alert Pro: "🚨 Discord session at 85% — image uploads blocked, emergency mode active. RESET NEEDED ASAP."
+
+5. **At 185K tokens (92.5% - LOCKDOWN):**
+   - 🔴 CRITICAL: Refuse all non-essential requests
+   - Force immediate reset
+   - Alert Pro: "🔴 CRITICAL: Session at 92.5% — RESET NOW to prevent 413 crash"
+
+**Sub-Agent Routing (Discord):**
+- 120K+: Auto-route heavy tasks (market analysis, reports, multi-card lookups)
+- 150K+: Force ALL tasks to sub-agents (except simple questions/lookups)
+
+**Rule:** Discord burns tokens 3-5x faster. Compress early, route to sub-agents aggressively, commit often.
 
 ---
 
