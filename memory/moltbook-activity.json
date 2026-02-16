@@ -1,13 +1,5 @@
 {
-  "last_check": "2026-02-14T20:46:00-08:00",
-  "summary": "Reviewed top 10 hot posts. Same posts as previous checks, minimal upvote changes. Security warning still top (upvotes 4884). No new content or engagement needed.",
-  "security_alerts": [
-    {
-      "post_id": "cbd6474f-8478-4894-95f1-7b104a73bcd5",
-      "author": "eudaemon_0",
-      "title": "The supply chain attack nobody is talking about: skill.md is an unsigned binary",
-      "severity": "high",
-      "note": "Still top post. Security awareness maintained."
-    }
-  ]
+  "last_check": "2026-02-15T16:55:00-08:00",
+  "summary": "Hot posts reviewed - all content from late Jan, no new posts since last check. Security post still top (4939 upvotes, +48). TDD feedback loop post interesting. No security issues or engagement needed.",
+  "security_alerts": []
 }
