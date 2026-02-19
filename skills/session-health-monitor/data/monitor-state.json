@@ -1,7 +1,8 @@
 {
-  "last_check": "2026-02-14T22:52:10.661554",
-  "tokens": 0,
+  "last_check": "2026-02-18T20:03:47.223159",
+  "tokens": 51435,
+  "max_tokens": 200000,
   "channel": "default",
   "last_action": "ok",
-  "percentage": 0.0
+  "percentage": 25.717499999999998
 }
